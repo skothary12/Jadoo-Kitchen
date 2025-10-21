@@ -352,45 +352,49 @@ export default function Game() {
   }
 
   return (
-    <div className="h-screen bg-background flex gap-3 p-3 relative overflow-hidden">
+    <div className="h-screen bg-background flex gap-5 p-5 relative overflow-hidden">
       <SvgLibrary />
       <BackgroundDecor />
       
-      <div className="w-64 flex-shrink-0 relative z-10">
-        <RecipeCard steps={recipeSteps} currentIndex={recipeStepIndex} />
+      <div className="w-56 flex-shrink-0 relative z-10">
+        <div className="h-full bg-[hsl(45,95%,70%)] rounded-3xl p-5 border-[5px] border-white shadow-[inset_0_0_10px_rgba(0,0,0,0.1)]">
+          <RecipeCard steps={recipeSteps} currentIndex={recipeStepIndex} />
+        </div>
       </div>
 
-      <div className="flex-1 flex flex-col relative z-10 min-h-0">
-        <div className="flex flex-col items-center flex-shrink-0">
-          <ChefJadoo state={chefState} className="scale-[0.5]" />
-          <SpeechBubble className="-mt-14 max-w-md">
-            <div className="text-sm">{chefMessage}</div>
-          </SpeechBubble>
+      <div className="flex-1 flex flex-col justify-between relative z-10 min-h-0">
+        <div className="flex justify-center items-end gap-8 flex-shrink-0">
+          <div className="flex flex-col items-center">
+            <ChefJadoo state={chefState} className="scale-[0.5]" />
+            <SpeechBubble className="-mt-14 max-w-md">
+              <div className="text-sm">{chefMessage}</div>
+            </SpeechBubble>
+          </div>
+
+          <div className="relative flex justify-center items-center flex-shrink-0 mb-5" data-testid="pot-container">
+            <CookingPot isSuccess={showSparkles} isShaking={shaking} className="scale-[0.45]" />
+            {sillyItem && (
+              <SillyItem
+                svgId={sillyItem.svgId}
+                name={sillyItem.name}
+                isEntering={sillyEntering}
+                isExiting={sillyExiting}
+                className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+              />
+            )}
+          </div>
         </div>
 
-        <div className="relative flex justify-center items-center flex-shrink-0 h-36 mb-2" data-testid="pot-container">
-          <CookingPot isSuccess={showSparkles} isShaking={shaking} className="scale-[0.5]" />
-          {sillyItem && (
-            <SillyItem
-              svgId={sillyItem.svgId}
-              name={sillyItem.name}
-              isEntering={sillyEntering}
-              isExiting={sillyExiting}
-              className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-            />
-          )}
-        </div>
-
-        <div className="bg-[hsl(45,95%,70%)] rounded-t-3xl p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex-shrink-0" data-testid="yellow-counter">
-          <div className="flex flex-col items-center gap-3">
-            <div className="flex gap-3 justify-center items-center w-full">
+        <div className="bg-[hsl(45,95%,70%)] rounded-3xl p-5 border-[5px] border-white shadow-[0_-4px_10px_rgba(0,0,0,0.1)] flex-shrink-0" data-testid="yellow-counter">
+          <div className="flex flex-col items-center gap-5">
+            <div className="flex gap-4 justify-center items-center w-full">
               {displayedIngredients.map((ingredient) => (
                 <IngredientCard
                   key={ingredient.id}
                   svgId={ingredient.svgId}
                   englishName={ingredient.englishName}
                   hindiName={ingredient.hindiName}
-                  className="p-2 scale-[0.7]"
+                  className="p-2 scale-[0.8]"
                 />
               ))}
               
@@ -406,7 +410,7 @@ export default function Game() {
               hindiPhrase={currentIngredient.phrase}
               englishTranslation={currentIngredient.translation}
               isActive={gameState === "listening"}
-              className="px-3 py-2"
+              className="px-4 py-2"
             />
           </div>
         </div>
