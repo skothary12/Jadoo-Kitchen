@@ -31,15 +31,48 @@ Preferred communication style: Simple, everyday language.
 **Routing**: Wouter for lightweight client-side routing.
 
 **Game Components**: Custom-built interactive components including:
-- ChefJadoo character with multiple emotional states (happy, confused, celebrating)
-- CookingPot with success sparkles and shake animations
-- IngredientCard for displaying recipe items
-- MicrophoneButton for speech input triggering
-- SpeechBubble for character dialogue
-- SillyItem for wrong-answer animations
-- RecipeCard for tracking cooking progress
+- **ChefJadoo**: Warm, furry teal monster character with textured SVG design featuring:
+  - Layered radial gradients for depth and lighting (bodyGradient, furHighlight, darkShading)
+  - SVG filter for fur texture using feTurbulence noise
+  - Separate animated body parts (head, body, left arm, right arm, feet with toes)
+  - Blinking eyes with natural timing (every 3-5 seconds)
+  - Idle breathing animation
+  - Arm rotation animations for reaching (25°) and tossing (45°) ingredients
+  - Multiple mood states (happy, confused, celebrating) affecting facial expressions
+- **CookingPot**: Vigorous animated cauldron with:
+  - Radial gradients for depth and realistic shading
+  - Animated steam wisps rising continuously
+  - Bobbing vegetables in the soup
+  - 12 vigorous bubbles when silly ingredients are added
+  - Gentle bubbles during normal cooking with size pulsing
+  - Enhanced stink clouds with blur effects
+  - Success sparkles and shake animation
+- **KitchenBackdrop**: Multi-layered detailed kitchen environment featuring:
+  - Purple gradient walls with lighting effects
+  - Yellow checkered floor tiles
+  - 3-shelf unit with real and silly ingredients (tomatoes, onions, eyeballs, carrots, worms, peppers, shoes, potatoes, purple hats, green beans, frogs, cheese, milk, bowls, pots, pickles, spices)
+  - Animated fridge with magnets and visible food items
+  - Window with animated sun pulsing and clouds
+  - Swinging ladle with 4-second pendulum animation
+  - Counter with gradient shading
+- **FlyingIngredient**: Arc-based ingredient animation from cards to cauldron with rotation and scaling
+- **IngredientCard**: Displays recipe items for selection
+- **MicrophoneButton**: Speech input triggering button
+- **SpeechBubble**: Character dialogue display
+- **SillyItem**: Wrong-answer animations with entrance/exit effects
+- **RecipeCard**: Recipe progress tracking
 
-**Animations**: CSS-based animations using Tailwind's animation utilities, with custom keyframes for floating ingredients, bouncing characters, bubbling pots, and silly item entrance/exit effects.
+**Animations**: Rich CSS-based animation system including:
+- `idle-breathe`: Gentle 3-second breathing for Chef Jadoo
+- `flyToPot`: Arc trajectory animation with rotation for ingredients
+- `vigorous-bubble`: Fast 0.8s bubbling for silly ingredients
+- `stink-cloud`: 2.5s rising cloud animation with rotation
+- Standard animations: `animate-celebrate`, `animate-wiggle`, `animate-pulse`, `animate-bounce` for character reactions
+
+**Animation Orchestration**: Game.tsx coordinates all animations based on game state:
+- Correct answer: Chef reaches → ingredient flies to pot → Chef tosses → celebration → sparkles
+- Wrong answer: Confused state → vigorous bubbling → stink clouds → silly item appears
+- State management separates mood (happy/confused/celebrating) from animation (idle/reaching/tossing)
 
 ### Backend Architecture
 

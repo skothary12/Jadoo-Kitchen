@@ -9,6 +9,7 @@ import RecipeCard from "@/components/RecipeCard";
 import SillyItem from "@/components/SillyItem";
 import KitchenBackdrop from "@/components/KitchenBackdrop";
 import SvgLibrary from "@/components/SvgLibrary";
+import FlyingIngredient from "@/components/FlyingIngredient";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
@@ -163,9 +164,12 @@ export default function Game() {
   const [isGameComplete, setIsGameComplete] = useState(false);
   const [isBubbling, setIsBubbling] = useState(false);
   const [stinkColor, setStinkColor] = useState<string | undefined>(undefined);
+  const [flyingIngredient, setFlyingIngredient] = useState<{svgId: string; startX: number; startY: number} | null>(null);
+  const [chefState, setChefState] = useState<"idle" | "reaching" | "tossing">("idle");
 
   const recognitionRef = useRef<any>(null);
   const recipeStepIndexRef = useRef(0);
+  const potRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
   const currentIngredient = recipeSteps[recipeStepIndex] || recipeSteps[0];
@@ -201,14 +205,50 @@ export default function Game() {
     setIsProcessing(false);
   }, [recipeStepIndex, generateIngredientOptions]);
 
-  const handleCorrectAnswer = () => {
+  const handleCorrectAnswer = (clickedElement?: HTMLElement) => {
     setIsProcessing(true);
+    
+    // Chef reaches for the ingredient
+    setChefState("reaching");
+    
+    // Get ingredient card position if provided
+    if (clickedElement) {
+      const cardRect = clickedElement.getBoundingClientRect();
+      const potRect = potRef.current?.getBoundingClientRect();
+      
+      if (potRect) {
+        // Start flying animation after a brief delay for Chef to "grab" it
+        setTimeout(() => {
+          setChefState("tossing");
+          setFlyingIngredient({
+            svgId: currentIngredient.svgId,
+            startX: cardRect.left + cardRect.width / 2,
+            startY: cardRect.top + cardRect.height / 2,
+          });
+        }, 300);
+      }
+    } else {
+      // Voice command - animate from center of screen
+      setTimeout(() => {
+        setChefState("tossing");
+        const potRect = potRef.current?.getBoundingClientRect();
+        if (potRect) {
+          setFlyingIngredient({
+            svgId: currentIngredient.svgId,
+            startX: window.innerWidth / 2,
+            startY: window.innerHeight / 2,
+          });
+        }
+      }, 300);
+    }
+    
     setJadooMood("celebrating");
     setSpeechText("Shaabaash!");
     setShowSparkles(true);
 
     setTimeout(() => {
       setShowSparkles(false);
+      setChefState("idle");
       setRecipeStepIndex((prev) => prev + 1);
     }, 2500);
   };
@@ -379,13 +419,13 @@ export default function Game() {
       <div className="flex-1 flex flex-col justify-between relative z-10 min-h-0">
         <div className="flex justify-center items-end gap-8 flex-shrink-0">
           <div className="flex flex-col items-center">
-            <ChefJadoo state={jadooMood} className="scale-[0.5]" />
+            <ChefJadoo state={jadooMood} animationState={chefState} className="scale-[0.5]" />
             <SpeechBubble className="-mt-14 max-w-md">
               <div className="text-sm">{speechText}</div>
             </SpeechBubble>
           </div>
 
-          <div className="relative flex justify-center items-center flex-shrink-0 mb-5" data-testid="pot-container">
+          <div ref={potRef} className="relative flex justify-center items-center flex-shrink-0 mb-5" data-testid="pot-container">
             <CookingPot 
               isSuccess={showSparkles} 
               isShaking={shaking} 
@@ -404,6 +444,18 @@ export default function Game() {
             )}
           </div>
         </div>
+        
+        {/* Flying ingredient animation */}
+        {flyingIngredient && potRef.current && (
+          <FlyingIngredient
+            svgId={flyingIngredient.svgId}
+            startX={flyingIngredient.startX}
+            startY={flyingIngredient.startY}
+            endX={potRef.current.getBoundingClientRect().left + potRef.current.getBoundingClientRect().width / 2}
+            endY={potRef.current.getBoundingClientRect().top + potRef.current.getBoundingClientRect().height / 2}
+            onComplete={() => setFlyingIngredient(null)}
+          />
+        )}
 
         <div className="bg-[hsl(45,95%,70%)] rounded-3xl p-5 border-[5px] border-white shadow-[0_-4px_10px_rgba(0,0,0,0.1)] flex-shrink-0" data-testid="yellow-counter">
           <div className="flex flex-col items-center gap-5">

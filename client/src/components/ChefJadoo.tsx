@@ -1,14 +1,16 @@
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
-type ChefJadooState = "happy" | "confused" | "celebrating" | "reaching" | "tossing";
+type ChefJadooMood = "happy" | "confused" | "celebrating";
+type ChefJadooAnimation = "idle" | "reaching" | "tossing";
 
 interface ChefJadooProps {
-  state?: ChefJadooState;
+  state?: ChefJadooMood;
+  animationState?: ChefJadooAnimation;
   className?: string;
 }
 
-export default function ChefJadoo({ state = "happy", className }: ChefJadooProps) {
+export default function ChefJadoo({ state = "happy", animationState = "idle", className }: ChefJadooProps) {
   const [isBlinking, setIsBlinking] = useState(false);
   
   useEffect(() => {
@@ -20,14 +22,14 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
     return () => clearInterval(blinkInterval);
   }, []);
 
-  const animationClass = state === "celebrating" 
+  const animationClass = animationState === "reaching"
+    ? "animate-pulse"
+    : animationState === "tossing"
+    ? "animate-bounce"
+    : state === "celebrating" 
     ? "animate-celebrate" 
     : state === "confused"
     ? "animate-wiggle"
-    : state === "reaching"
-    ? "animate-pulse"
-    : state === "tossing"
-    ? "animate-bounce"
     : "animate-idle-breathe";
 
   const mouthPath = state === "happy" || state === "celebrating"
@@ -37,8 +39,8 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
     : "M180,225 Q200,235 220,225";
 
   const eyebrowOpacity = state === "confused" ? 1 : 0.7;
-  const armRotateRight = state === "reaching" ? 25 : state === "tossing" ? 45 : 0;
-  const armRotateLeft = state === "tossing" ? -10 : 0;
+  const armRotateRight = animationState === "reaching" ? 25 : animationState === "tossing" ? 45 : 0;
+  const armRotateLeft = animationState === "tossing" ? -10 : 0;
 
   return (
     <div className={cn("relative flex flex-col items-center transition-all duration-300", className)} data-testid="chef-jadoo">
