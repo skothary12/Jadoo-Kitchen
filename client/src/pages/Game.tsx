@@ -351,24 +351,24 @@ export default function Game() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex gap-6 p-6 relative">
+    <div className="h-screen bg-background flex gap-4 p-4 relative overflow-hidden">
       <BackgroundDecor />
       
-      <div className="w-80 flex-shrink-0 relative z-10">
+      <div className="w-72 flex-shrink-0 relative z-10">
         <RecipeCard steps={recipeSteps} currentIndex={recipeStepIndex} />
       </div>
 
-      <div className="flex-1 flex flex-col relative z-10">
-        <div className="flex-1 flex flex-col justify-between pb-6">
-          <div className="flex flex-col items-center mt-8">
-            <ChefJadoo state={chefState} />
-            <SpeechBubble className="mt-8 max-w-2xl">
-              <div className="text-2xl">{chefMessage}</div>
+      <div className="flex-1 flex flex-col relative z-10 min-h-0">
+        <div className="flex-1 flex flex-col justify-between min-h-0">
+          <div className="flex flex-col items-center pt-4">
+            <ChefJadoo state={chefState} className="scale-75" />
+            <SpeechBubble className="mt-4 max-w-2xl">
+              <div className="text-xl">{chefMessage}</div>
             </SpeechBubble>
           </div>
 
-          <div className="relative flex justify-center">
-            <CookingPot isSuccess={showSparkles} isShaking={shaking} />
+          <div className="relative flex justify-center items-center -my-4">
+            <CookingPot isSuccess={showSparkles} isShaking={shaking} className="scale-75" />
             {sillyItem && (
               <SillyItem
                 emoji={sillyItem.emoji}
@@ -381,9 +381,9 @@ export default function Game() {
           </div>
         </div>
 
-        <div className="bg-[hsl(45,95%,70%)] rounded-t-3xl p-8 shadow-[0_-4px_20px_rgba(0,0,0,0.15)]">
-          <div className="flex flex-col items-center gap-6">
-            <div className="flex gap-8 justify-center">
+        <div className="bg-[hsl(45,95%,70%)] rounded-t-3xl p-6 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex-shrink-0">
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex gap-6 justify-center">
               {displayedIngredients.map((ingredient) => (
                 <IngredientCard
                   key={ingredient.id}
