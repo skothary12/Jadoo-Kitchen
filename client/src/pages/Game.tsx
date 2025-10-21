@@ -8,6 +8,7 @@ import PhraseDisplay from "@/components/PhraseDisplay";
 import RecipeCard from "@/components/RecipeCard";
 import SillyItem from "@/components/SillyItem";
 import BackgroundDecor from "@/components/BackgroundDecor";
+import KitchenBackdrop from "@/components/KitchenBackdrop";
 import SvgLibrary from "@/components/SvgLibrary";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -367,9 +368,9 @@ export default function Game() {
   }
 
   return (
-    <div className="h-screen bg-background flex gap-5 p-5 relative overflow-hidden">
+    <div className="h-screen flex gap-5 p-5 relative overflow-hidden">
       <SvgLibrary />
-      <BackgroundDecor />
+      <KitchenBackdrop />
       
       <div className="w-56 flex-shrink-0 relative z-10">
         <div className="h-full bg-[hsl(45,95%,70%)] rounded-3xl p-5 border-[5px] border-white shadow-[inset_0_0_10px_rgba(0,0,0,0.1)]">
