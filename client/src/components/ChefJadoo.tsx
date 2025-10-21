@@ -19,7 +19,7 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
 
   return (
     <div className={cn("relative flex flex-col items-center", className)} data-testid="chef-jadoo">
-      <svg id="chef-jadoo" className={cn(animationClass, "w-80 h-80")} viewBox="0 0 350 380">
+      <svg id="chef-jadoo" className={cn(animationClass, "w-96 h-96")} viewBox="0 0 400 450">
         <defs>
           <filter id="shaggyShadow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
@@ -35,81 +35,73 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
         </defs>
         
         <g filter="url(#shaggyShadow)">
+          <ellipse cx="200" cy="180" rx="55" ry="65" fill="#008dc9"/>
+          <path fill="#0072a1" opacity="0.6" d="M 150,180 Q 148,200 150,220 Q 152,210 155,200 Q 152,190 150,180 Z"/>
+          
           <path
             fill="#008dc9"
-            d="M 90,280 Q 85,260 90,240 Q 88,220 95,200 Q 92,180 100,160 Q 98,140 110,120 Q 115,100 130,85 Q 145,72 165,68 Q 185,65 205,68 Q 225,72 240,85 Q 255,100 260,120 Q 272,140 270,160 Q 278,180 275,200 Q 282,220 280,240 Q 285,260 280,280 Q 285,300 280,320 L 270,340 Q 260,355 240,360 Q 220,365 200,365 Q 180,365 160,360 Q 140,355 120,340 L 110,320 Q 105,300 90,280 Z"
+            d="M 105,240 Q 100,220 105,200 Q 102,180 110,165 Q 115,150 130,140 Q 145,132 165,130 Q 185,128 205,130 Q 225,132 240,140 Q 255,150 260,165 Q 268,180 265,200 Q 270,220 265,240 Q 270,260 265,280 Q 268,300 260,315 Q 250,330 235,340 Q 220,348 200,350 Q 180,348 165,340 Q 150,330 140,315 Q 132,300 135,280 Q 130,260 135,240 Q 130,220 135,200 Q 132,180 140,165 Q 110,180 105,240 Z"
           />
           
           <path
             fill="#0072a1"
             opacity="0.6"
-            d="M 95,240 Q 90,220 95,200 Q 92,180 100,160 Q 98,140 110,120 L 110,130 Q 105,150 108,170 Q 105,190 110,210 Q 108,230 110,250 Q 105,270 100,290 L 110,320 Q 105,300 95,280 Q 92,260 95,240 Z"
-          />
-          
-          <path
-            fill="#0072a1"
-            opacity="0.6"
-            d="M 270,160 Q 278,180 275,200 Q 282,220 280,240 Q 285,260 280,280 Q 285,300 280,320 L 270,340 Q 275,320 272,300 Q 275,280 270,260 Q 273,240 268,220 Q 270,200 265,180 Q 268,160 270,160 Z"
+            d="M 110,240 Q 105,220 110,200 Q 107,180 115,165 L 115,175 Q 110,195 113,215 Q 110,235 115,255 Q 110,275 105,295 L 115,320 Q 110,300 110,280 Q 107,260 110,240 Z"
           />
           
           <path
             fill="#008dc9"
             stroke="#008dc9"
             strokeWidth="2"
-            d="M 110,120 L 108,115 L 112,112 L 115,108 Q 118,105 115,108 M 260,120 L 262,115 L 258,112 L 255,108 Q 252,105 255,108"
+            d="M 130,145 L 128,140 L 132,137 L 135,133 Q 138,130 135,133 M 270,145 L 272,140 L 268,137 L 265,133 Q 262,130 265,133"
           />
           
-          <ellipse cx="115" cy="200" rx="25" ry="40" fill="#008dc9"/>
-          <path fill="#0072a1" opacity="0.5" d="M 95,200 Q 92,220 95,240 Q 98,230 100,220 Q 98,210 95,200 Z"/>
+          <ellipse cx="130" cy="230" rx="30" ry="50" fill="#008dc9"/>
+          <path fill="#0072a1" opacity="0.5" d="M 105,230 Q 102,250 105,270 Q 108,260 110,250 Q 108,240 105,230 Z"/>
           
-          <ellipse cx="255" cy="200" rx="25" ry="40" fill="#008dc9"/>
-          <path fill="#0072a1" opacity="0.5" d="M 275,200 Q 278,220 275,240 Q 272,230 270,220 Q 272,210 275,200 Z"/>
+          <ellipse cx="270" cy="230" rx="30" ry="50" fill="#008dc9"/>
+          <path fill="#0072a1" opacity="0.5" d="M 295,230 Q 298,250 295,270 Q 292,260 290,250 Q 292,240 295,230 Z"/>
           
-          <path
-            fill="#008dc9"
-            d="M 100,330 Q 95,340 100,350 L 110,360 Q 115,365 120,362 Q 125,358 120,355 L 115,345 Q 112,335 110,330 Z"
-          />
-          <path
-            fill="#008dc9"
-            d="M 270,330 Q 275,340 270,350 L 260,360 Q 255,365 250,362 Q 245,358 250,355 L 255,345 Q 258,335 260,330 Z"
-          />
+          <ellipse cx="145" cy="380" rx="40" ry="50" fill="#008dc9"/>
+          <path fill="#0072a1" opacity="0.5" d="M 110,380 Q 108,400 110,420 Q 115,410 118,400 Q 115,390 110,380 Z"/>
+          <ellipse cx="145" cy="410" rx="42" ry="25" fill="#0072a1" opacity="0.3"/>
+          
+          <ellipse cx="255" cy="380" rx="40" ry="50" fill="#008dc9"/>
+          <path fill="#0072a1" opacity="0.5" d="M 290,380 Q 292,400 290,420 Q 285,410 282,400 Q 285,390 290,380 Z"/>
+          <ellipse cx="255" cy="410" rx="42" ry="25" fill="#0072a1" opacity="0.3"/>
           
           <g id="chef-face">
-            <ellipse fill="#FFFFFF" cx="150" cy="158" rx="20" ry="28" />
-            <ellipse fill="#FFFFFF" cx="220" cy="158" rx="20" ry="28" />
+            <ellipse fill="#FFFFFF" cx="170" cy="168" rx="24" ry="32" />
+            <ellipse fill="#FFFFFF" cx="230" cy="168" rx="24" ry="32" />
             
-            <circle fill="#000000" cx="153" cy="155" r="9">
-              <animate attributeName="r" values="9;1;9" dur="4s" repeatCount="indefinite" begin="0s"/>
-            </circle>
-            <circle fill="#000000" cx="217" cy="155" r="9">
-              <animate attributeName="r" values="9;1;9" dur="4s" repeatCount="indefinite" begin="0s"/>
-            </circle>
+            <circle fill="#000000" cx="173" cy="165" r="11"/>
+            <circle fill="#000000" cx="227" cy="165" r="11"/>
             
             <path 
-              d="M135,138 Q140,132 148,135" 
+              d="M150,145 Q155,138 163,142" 
               stroke="#231f20" 
-              strokeWidth="5" 
+              strokeWidth="6" 
               strokeLinecap="round" 
               fill="none"
               opacity={eyebrowTilt}
               className="transition-all duration-300"
             />
             <path 
-              d="M222,135 Q230,132 235,138" 
+              d="M237,142 Q245,138 250,145" 
               stroke="#231f20" 
-              strokeWidth="5" 
+              strokeWidth="6" 
               strokeLinecap="round" 
               fill="none"
               opacity={eyebrowTilt}
               className="transition-all duration-300"
             />
             
-            <circle fill="#f36e21" cx="185" cy="180" r="12" />
+            <circle fill="#f36e21" cx="200" cy="195" r="14" />
             
             <path 
-              d={mouthPath}
+              d={state === "happy" || state === "celebrating" ? "M180,225 Q200,245 220,225" : "M180,225 Q200,220 220,225"}
               stroke="#231f20" 
-              strokeWidth="5" 
+              strokeWidth="6" 
               strokeLinecap="round" 
               fill="none"
               className="transition-all duration-300"
@@ -120,10 +112,10 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
             id="jadoo-hat" 
             fill="#FFFFFF" 
             stroke="#e0e0e0"
-            strokeWidth="1"
-            d="M 140,130 Q 135,110 140,90 Q 145,75 160,70 Q 175,68 190,70 Q 205,72 215,80 Q 225,90 228,105 Q 230,120 225,135 Q 220,145 210,148 Q 200,150 190,148 Q 180,145 170,148 Q 160,150 150,148 Q 140,145 140,130 Z"
+            strokeWidth="2"
+            d="M 155,140 Q 150,120 155,100 Q 160,85 175,78 Q 190,75 205,78 Q 220,82 230,92 Q 240,105 243,120 Q 245,135 240,150 Q 235,160 225,163 Q 215,165 205,163 Q 195,160 185,163 Q 175,165 165,163 Q 155,160 155,140 Z"
           />
-          <ellipse cx="182" cy="135" rx="48" ry="12" fill="#FFFFFF" stroke="#e0e0e0" strokeWidth="1"/>
+          <ellipse cx="200" cy="148" rx="52" ry="14" fill="#FFFFFF" stroke="#e0e0e0" strokeWidth="2"/>
         </g>
       </svg>
     </div>

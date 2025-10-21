@@ -392,7 +392,7 @@ export default function Game() {
               isShaking={shaking} 
               isBubbling={isBubbling}
               stinkColor={stinkColor}
-              className="scale-[0.45]" 
+              className="scale-[0.65]" 
             />
             {sillyItem && (
               <SillyItem

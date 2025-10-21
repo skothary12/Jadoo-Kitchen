@@ -19,82 +19,98 @@ export default function CookingPot({
   return (
     <div className={cn("relative flex items-center justify-center", className)} data-testid="cooking-pot">
       <div className={cn("relative", isShaking && "animate-shake")}>
-        <svg viewBox="0 0 300 280" className="w-full h-full" style={{ filter: 'drop-shadow(0px 8px 6px rgba(0,0,0,0.2))' }}>
+        <svg viewBox="0 0 400 350" className="w-full h-full" style={{ filter: 'drop-shadow(0px 12px 10px rgba(0,0,0,0.3))' }}>
           <defs>
-            <ellipse id="potOpening" cx="150" cy="80" rx="100" ry="15"/>
+            <ellipse id="potOpening" cx="200" cy="100" rx="140" ry="20"/>
           </defs>
           
           <path
             fill="#7c4a8d"
-            d="M 50,80 Q 45,85 45,95 L 45,180 Q 45,200 60,210 L 240,210 Q 255,200 255,180 L 255,95 Q 255,85 250,80 Z"
+            d="M 60,100 Q 55,105 55,120 L 55,240 Q 55,265 75,280 L 325,280 Q 345,265 345,240 L 345,120 Q 345,105 340,100 Z"
           />
           
           <path
             fill="#9763a8"
-            d="M 40,75 Q 38,78 38,82 L 38,95 Q 38,100 42,103 L 258,103 Q 262,100 262,95 L 262,82 Q 262,78 260,75 Q 255,70 245,68 L 55,68 Q 45,70 40,75 Z"
+            d="M 50,92 Q 48,96 48,102 L 48,120 Q 48,128 52,133 L 348,133 Q 352,128 352,120 L 352,102 Q 352,96 350,92 Q 345,85 330,82 L 70,82 Q 55,85 50,92 Z"
           />
           
           <path
             fill="#7c4a8d"
             stroke="#6b3d78"
-            strokeWidth="3"
-            d="M 260,100 Q 275,105 285,115 Q 290,125 285,140 Q 280,150 270,155 Q 265,157 262,150 L 260,120 Z"
+            strokeWidth="4"
+            d="M 350,125 Q 370,132 385,145 Q 392,158 385,175 Q 378,188 365,195 Q 358,198 352,188 L 350,145 Z"
           />
           
-          <ellipse cx="150" cy="68" rx="105" ry="18" fill="#9763a8"/>
+          <ellipse cx="200" cy="82" rx="145" ry="24" fill="#9763a8"/>
           
-          <ellipse cx="150" cy="95" rx="95" ry="12" fill={isBubbling ? (stinkColor || '#e91e63') : '#ffa500'} opacity="0.9"/>
+          <ellipse cx="200" cy="118" rx="130" ry="18" fill={isBubbling ? (stinkColor || '#e91e63') : '#ffa500'} opacity="0.9"/>
           
           {!isBubbling && (
             <>
-              <circle cx="130" cy="95" r="6" fill="#2ecc71" opacity="0.8"/>
-              <circle cx="165" cy="92" r="5" fill="#ff6347" opacity="0.8"/>
-              <circle cx="145" cy="98" r="4" fill="#2ecc71" opacity="0.8"/>
-              <circle cx="175" cy="96" r="5" fill="#2ecc71" opacity="0.8"/>
-              <circle cx="155" cy="94" r="6" fill="#ff6347" opacity="0.8"/>
+              <circle cx="165" cy="118" r="8" fill="#2ecc71" opacity="0.8"/>
+              <circle cx="210" cy="115" r="7" fill="#ff6347" opacity="0.8"/>
+              <circle cx="185" cy="121" r="6" fill="#2ecc71" opacity="0.8"/>
+              <circle cx="230" cy="119" r="7" fill="#2ecc71" opacity="0.8"/>
+              <circle cx="195" cy="117" r="8" fill="#ff6347" opacity="0.8"/>
+              <circle cx="150" cy="120" r="6" fill="#ff6347" opacity="0.8"/>
+              <circle cx="240" cy="118" r="6" fill="#2ecc71" opacity="0.8"/>
             </>
           )}
           
           {isBubbling ? (
             <>
-              <circle className="animate-vigorous-bubble" cx="120" cy="95" r="8" fill={stinkColor} opacity="0.7"/>
-              <circle className="animate-vigorous-bubble [animation-delay:0.1s]" cx="150" cy="95" r="10" fill={stinkColor} opacity="0.7"/>
-              <circle className="animate-vigorous-bubble [animation-delay:0.2s]" cx="180" cy="95" r="7" fill={stinkColor} opacity="0.7"/>
-              <circle className="animate-vigorous-bubble [animation-delay:0.15s]" cx="135" cy="95" r="9" fill={stinkColor} opacity="0.7"/>
-              <circle className="animate-vigorous-bubble [animation-delay:0.25s]" cx="165" cy="95" r="8" fill={stinkColor} opacity="0.7"/>
+              <circle className="animate-vigorous-bubble" cx="140" cy="118" r="12" fill={stinkColor} opacity="0.8"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.08s]" cx="170" cy="118" r="14" fill={stinkColor} opacity="0.8"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.15s]" cx="200" cy="118" r="16" fill={stinkColor} opacity="0.8"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.05s]" cx="230" cy="118" r="13" fill={stinkColor} opacity="0.8"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.2s]" cx="260" cy="118" r="11" fill={stinkColor} opacity="0.8"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.12s]" cx="155" cy="118" r="15" fill={stinkColor} opacity="0.8"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.18s]" cx="185" cy="118" r="12" fill={stinkColor} opacity="0.8"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.1s]" cx="215" cy="118" r="14" fill={stinkColor} opacity="0.8"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.22s]" cx="245" cy="118" r="13" fill={stinkColor} opacity="0.8"/>
             </>
           ) : (
             <>
-              <circle className="animate-bubble" cx="125" cy="95" r="4" fill="#ffcc00" opacity="0.5"/>
-              <circle className="animate-bubble [animation-delay:0.3s]" cx="170" cy="95" r="5" fill="#ffcc00" opacity="0.5"/>
-              <circle className="animate-bubble [animation-delay:0.6s]" cx="150" cy="95" r="3" fill="#ffcc00" opacity="0.5"/>
+              <circle className="animate-bubble" cx="160" cy="118" r="6" fill="#ffcc00" opacity="0.6"/>
+              <circle className="animate-bubble [animation-delay:0.2s]" cx="190" cy="118" r="7" fill="#ffcc00" opacity="0.6"/>
+              <circle className="animate-bubble [animation-delay:0.4s]" cx="220" cy="118" r="5" fill="#ffcc00" opacity="0.6"/>
+              <circle className="animate-bubble [animation-delay:0.6s]" cx="175" cy="118" r="6" fill="#ffcc00" opacity="0.6"/>
+              <circle className="animate-bubble [animation-delay:0.35s]" cx="205" cy="118" r="7" fill="#ffcc00" opacity="0.6"/>
             </>
           )}
           
           {!isBubbling && (
             <>
               <path 
-                d="M 140,50 Q 135,35 140,20" 
+                d="M 175,70 Q 170,50 175,30" 
                 stroke="#ffffff" 
-                strokeWidth="3" 
+                strokeWidth="4" 
                 fill="none" 
                 opacity="0.8"
                 strokeLinecap="round"
               />
               <path 
-                d="M 150,55 Q 148,38 150,22" 
+                d="M 190,75 Q 188,52 190,28" 
                 stroke="#ffffff" 
-                strokeWidth="3" 
+                strokeWidth="4" 
                 fill="none" 
                 opacity="0.7"
                 strokeLinecap="round"
               />
               <path 
-                d="M 160,52 Q 162,36 160,18" 
+                d="M 205,72 Q 208,50 205,25" 
                 stroke="#ffffff" 
-                strokeWidth="3" 
+                strokeWidth="4" 
                 fill="none" 
                 opacity="0.8"
+                strokeLinecap="round"
+              />
+              <path 
+                d="M 220,70 Q 222,48 220,22" 
+                stroke="#ffffff" 
+                strokeWidth="4" 
+                fill="none" 
+                opacity="0.75"
                 strokeLinecap="round"
               />
             </>
