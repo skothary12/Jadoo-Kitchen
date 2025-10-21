@@ -334,4 +334,155 @@
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
+
+  /* Chef Jadoo Animations */
+  @keyframes idle-bob {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-10px);
+    }
+    75% {
+      transform: translateX(10px);
+    }
+  }
+
+  @keyframes happy-jiggle {
+    0%, 100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(-5deg);
+    }
+    75% {
+      transform: rotate(5deg);
+    }
+  }
+
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 5px 0 #599023, 0 0 0 0 rgba(255, 255, 255, 0.7);
+    }
+    70% {
+      box-shadow: 0 5px 0 #599023, 0 0 0 20px rgba(255, 255, 255, 0);
+    }
+    100% {
+      box-shadow: 0 5px 0 #599023, 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-20px);
+    }
+    60% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes badBubbleAnim {
+    0% {
+      transform: translateY(0) scale(0.5);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(-60px) scale(1.2);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(-120px) scale(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes stinkCloudAnim {
+    0% {
+      transform: translateY(0) scale(0.5) rotate(-10deg);
+      opacity: 1;
+    }
+    30% {
+      transform: translateY(-80px) scale(1) rotate(10deg);
+    }
+    100% {
+      transform: translateY(-160px) scale(1.2) rotate(-10deg);
+      opacity: 0;
+    }
+  }
+
+  #jadoo-mouth {
+    transition: d 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  #jadoo-eyebrows {
+    transition: opacity 0.3s ease;
+  }
+
+  .chef.happy #jadoo-mouth {
+    d: path('M 155 200 q 23 25 46 0');
+  }
+
+  .chef.confused #jadoo-mouth {
+    d: path('M 155 215 q 23 -20 46 0');
+  }
+
+  .chef.confused #jadoo-eyebrows {
+    opacity: 1;
+  }
+
+  .chef.celebrating #jadoo-mouth {
+    d: path('M 155 200 q 23 25 46 0');
+  }
+
+  .pot.shake {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  .pot.happy {
+    animation: happy-jiggle 0.8s ease;
+  }
+
+  .animate-bounce-gentle {
+    animation: idle-bob 3s ease-in-out infinite;
+  }
+
+  .animate-celebrate {
+    animation: happy-jiggle 0.8s ease;
+  }
+
+  .bad-bubble {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: badBubbleAnim 1.5s ease-out forwards;
+    z-index: 5;
+  }
+
+  .stink-cloud {
+    position: absolute;
+    opacity: 0;
+    animation: stinkCloudAnim 2s ease-out forwards;
+    transform-origin: bottom center;
+    z-index: 6;
+  }
+
+  .stink-cloud svg {
+    width: 60px;
+    height: 60px;
+    filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+  }
 }
