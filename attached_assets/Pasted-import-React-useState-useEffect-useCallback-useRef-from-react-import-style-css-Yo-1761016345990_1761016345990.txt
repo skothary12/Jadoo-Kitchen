@@ -1,0 +1,136 @@
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import './style.css'; // Your global styles
+
+// Assume you have these components. Their internal logic doesn't need to change.
+import ChefJadoo from './components/ChefJadoo';
+// Other component imports: RecipeCard, CookingPot, IngredientShelf, MicrophoneButton, SvgLibrary...
+
+// --- Data Definitions (can be in a separate file) ---
+const allIngredients = [
+    { name: 'aloo', svgId: 'svg-aloo', english: 'potato', badEffectColor: '#a67c52' },
+    // ... add all your other ingredients and wacky items here
+];
+const recipeSteps = [ allIngredients[0], /*...*/ ];
+const wackyItems = [ /*...*/ ];
+const allPossibleItems = [...allIngredients, ...wackyItems];
+
+// --- Main App Component ---
+function App() {
+    // --- State Management ---
+    const [recipeStepIndex, setRecipeStepIndex] = useState(0);
+    const [jadooMood, setJadooMood] = useState<'neutral' | 'happy' | 'confused'>('neutral');
+    const [speechText, setSpeechText] = useState('Let\'s make Pav Bhaji!');
+    const [isListening, setIsListening] = useState(false);
+    const [isProcessing, setIsProcessing] = useState(false);
+
+    // Using useRef for the recognition object to avoid re-creation on re-renders
+    const recognitionRef = useRef<SpeechRecognition | null>(null);
+
+    // --- Utility Functions ---
+    const shuffle = (array: any[]) => [...array].sort(() => Math.random() - 0.5);
+
+    // --- Core Game Logic ---
+    const nextStep = useCallback(() => {
+        if (recipeStepIndex >= recipeSteps.length) {
+            // Handle game complete logic
+            setJadooMood('happy');
+            setSpeechText('Yummy! All done!');
+            return;
+        }
+
+        const target = recipeSteps[recipeStepIndex];
+        setJadooMood('neutral');
+        setSpeechText(`I want ${target.english}.<br/>Mujhe ${target.name} chahiye.`);
+        setIsProcessing(false);
+    }, [recipeStepIndex]);
+
+    const handleCorrectAnswer = () => {
+        setIsProcessing(true);
+        setJadooMood('happy');
+        setSpeechText('Shaabaash!'); // Well done!
+        // play success sound
+        setTimeout(() => {
+            setRecipeStepIndex(prev => prev + 1);
+        }, 2500);
+    };
+
+    const handleIncorrectAnswer = (wrongItem: any) => {
+        setIsProcessing(true);
+        setJadooMood('confused');
+        setSpeechText('Arre nahin!'); // Oh no!
+        // play error sound and trigger bad pot effect
+        
+        setTimeout(() => {
+            const target = recipeSteps[recipeStepIndex];
+            setJadooMood('neutral');
+            setSpeechText(`I want ${target.english}.<br/>Mujhe ${target.name} chahiye.`);
+            setIsProcessing(false);
+        }, 3000);
+    };
+
+    // --- Speech Recognition Handling ---
+    const handleSpeechResult = (event: SpeechRecognitionEvent) => {
+        setIsListening(false);
+        const transcript = event.results[0][0].transcript.toLowerCase().trim();
+        const target = recipeSteps[recipeStepIndex];
+        
+        if (transcript.includes(target.name)) {
+            handleCorrectAnswer();
+        } else {
+            const spokenWrongItem = allPossibleItems.find(item => transcript.includes(item.name));
+            handleIncorrectAnswer(spokenWrongItem || shuffle(wackyItems)[0]);
+        }
+    };
+    
+    // Setup speech recognition on component mount
+    useEffect(() => {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            console.error("Speech recognition not supported.");
+            return;
+        }
+        
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'hi-IN';
+        recognition.continuous = false;
+        recognition.onresult = handleSpeechResult;
+        recognition.onend = () => setIsListening(false);
+        recognitionRef.current = recognition;
+        
+        // Start the first step
+        nextStep();
+    }, []);
+    
+    // Update the game state when the recipe step changes
+    useEffect(() => {
+        nextStep();
+    }, [recipeStepIndex, nextStep]);
+
+    const handleMicClick = () => {
+        if (isListening || isProcessing || !recognitionRef.current) return;
+        setIsListening(true);
+        recognitionRef.current.start();
+    };
+
+    // --- Render ---
+    return (
+        <>
+            {/* <SvgLibrary /> This component just renders the hidden SVG symbols */}
+            <div className="game-container">
+                {/* <RecipeCard currentStep={recipeStepIndex} steps={recipeSteps} /> */}
+                <div className="main-content">
+                    <div className="kitchen-scene">
+                        <ChefJadoo mood={jadooMood} speechText={speechText} />
+                        {/* <CookingPot potState={isProcessing ? 'shake' : 'idle'} /> */}
+                    </div>
+                    <div className="interaction-area">
+                        {/* <IngredientShelf target={recipeSteps[recipeStepIndex]} allItems={allPossibleItems} /> */}
+                        {/* <MicrophoneButton onClick={handleMicClick} isListening={isListening} /> */}
+                    </div>
+                </div>
+            </div>
+        </>
+    );
+}
+
+export default App;
