@@ -78,10 +78,10 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
             <ellipse fill="#FFFFFF" cx="150" cy="158" rx="20" ry="28" />
             <ellipse fill="#FFFFFF" cx="220" cy="158" rx="20" ry="28" />
             
-            <circle fill="#000000" cx="150" cy={pupilY} r="9">
+            <circle fill="#000000" cx="153" cy="155" r="9">
               <animate attributeName="r" values="9;1;9" dur="4s" repeatCount="indefinite" begin="0s"/>
             </circle>
-            <circle fill="#000000" cx="220" cy={pupilY} r="9">
+            <circle fill="#000000" cx="217" cy="155" r="9">
               <animate attributeName="r" values="9;1;9" dur="4s" repeatCount="indefinite" begin="0s"/>
             </circle>
             

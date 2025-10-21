@@ -1,0 +1,43 @@
+Primary Instruction: Create a 2D vector character illustration of a monster named Jadoo. The style is flat design, storybook illustration, for children.
+
+Subject: Jadoo, a friendly monster chef.
+
+Detailed Construction:
+
+Body Shape:
+
+Base Shape: A large, pear-shaped silhouette, wide at the bottom and narrower at the top.
+Outline Style: The outline must be shaggy and uneven, with many small, rounded tufts of fur creating a soft, furry edge. Do not use a smooth, clean outline. The silhouette itself is the texture.
+Color: The main body color is teal blue (exact hex: #008dc9).
+Shading and Volume:
+
+Technique: Use cel-shading or two-tone shading. No gradients.
+Shading Color: Add a second, darker blue shape (exact hex: #0072a1) inside the main body on the left side and under the arm to create a shadow effect for depth. This shape should follow the inner curve of the body.
+Facial Features (Critical Detail):
+
+Eyes:
+Shape: Two large, vertical ovals.
+Color: Solid white.
+Placement: Set wide apart on the upper half of the body.
+Pupils:
+Shape: Two small, solid black circles.
+Placement: Positioned inside the white ovals, looking slightly upwards and towards the center (cross-eyed).
+Nose:
+Shape: One perfect circle.
+Color: Solid bright orange (exact hex: #f36e21).
+Placement: Centered between and just below the eyes.
+Mouth:
+Shape: A small, simple, downturned arc or a "W" shape. It must convey a worried or confused expression.
+Style: A single, thick, dark line with rounded ends.
+Eyebrows:
+Shape: Two short, thick, curved arcs above the eyes.
+Style: Solid dark lines.
+Placement: Tilted inwards, with the outer ends higher than the inner ends to emphasize a sad or concerned look.
+Head Accessories:
+
+Ears/Horns: On the top left and top right of the head, draw two small, pointy tufts of fur that are part of the main body silhouette.
+Chef Hat:
+Shape: A classic, puffy white chef's toque. It should have a flat, rectangular band at the bottom and a puffy, cloud-like shape on top.
+Color: Solid white.
+Placement: Positioned on the top of the head, between the ear-tufts.
+Final Check: The character must look friendly, soft, and slightly confused. The style must remain flat, clean, and appropriate for a children's game. Do not add any extra details, textures, or complex lighting not specified here.
