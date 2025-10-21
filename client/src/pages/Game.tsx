@@ -382,8 +382,8 @@ export default function Game() {
         </div>
 
         <div className="bg-[hsl(45,95%,70%)] rounded-t-3xl p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex-shrink-0" data-testid="yellow-counter">
-          <div className="flex flex-col items-center gap-2">
-            <div className="flex gap-2 justify-center">
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex gap-3 justify-center items-center w-full">
               {displayedIngredients.map((ingredient) => (
                 <IngredientCard
                   key={ingredient.id}
@@ -393,6 +393,13 @@ export default function Game() {
                   className="p-2 scale-[0.7]"
                 />
               ))}
+              
+              <MicrophoneButton
+                isListening={gameState === "listening"}
+                onClick={handleMicClick}
+                disabled={gameState === "success" || gameState === "mistake"}
+                className="w-20 h-20 scale-100"
+              />
             </div>
 
             <PhraseDisplay
@@ -400,13 +407,6 @@ export default function Game() {
               englishTranslation={currentIngredient.translation}
               isActive={gameState === "listening"}
               className="px-3 py-2"
-            />
-
-            <MicrophoneButton
-              isListening={gameState === "listening"}
-              onClick={handleMicClick}
-              disabled={gameState === "success" || gameState === "mistake"}
-              className="w-16 h-16 scale-100"
             />
           </div>
         </div>
