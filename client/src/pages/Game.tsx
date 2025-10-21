@@ -89,7 +89,7 @@ const allIngredients: Ingredient[] = [
 const ingredientKeywords: Record<string, string[]> = {
   aloo: ["आलू", "aloo", "alu", "potato", "पोटैटो", "पोटेटो"],
   tamatar: ["टमाटर", "tamatar", "tomato", "टोमैटो"],
-  pyaaz: ["प्याज", "प्याज़", "pyaaz", "pyaz", "onion", "अनियन"],
+  pyaaz: ["प्याज", "प्याज़", "pyaaz", "pyaz", "onion", "अनियन", "प्यार", "प्यास"],
   matar: ["मटर", "matar", "peas", "पीज़", "पीज"],
   makkhan: ["मक्खन", "मक्खान", "makkhan", "makhan", "butter", "बटर"],
   masala: ["मसाला", "masala", "spice", "spices", "स्पाइस", "स्पाइसेस"],
