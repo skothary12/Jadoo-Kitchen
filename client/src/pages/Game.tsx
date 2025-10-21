@@ -7,7 +7,6 @@ import MicrophoneButton from "@/components/MicrophoneButton";
 import PhraseDisplay from "@/components/PhraseDisplay";
 import RecipeCard from "@/components/RecipeCard";
 import SillyItem from "@/components/SillyItem";
-import BackgroundDecor from "@/components/BackgroundDecor";
 import KitchenBackdrop from "@/components/KitchenBackdrop";
 import SvgLibrary from "@/components/SvgLibrary";
 import { useToast } from "@/hooks/use-toast";
@@ -349,7 +348,6 @@ export default function Game() {
   if (isGameComplete) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8 relative">
-        <BackgroundDecor />
         <div className="max-w-2xl w-full bg-card rounded-3xl p-12 shadow-2xl text-center relative z-10">
           <h2 className="text-5xl font-bold text-[hsl(120,80%,40%)] mb-6">🎉 Kamaal Kar Diya! 🎉</h2>
           <p className="text-2xl text-card-foreground mb-4">You helped Chef Jadoo make delicious Pav Bhaji!</p>
