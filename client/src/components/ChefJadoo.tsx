@@ -24,15 +24,15 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
   return (
     <div className={cn("relative flex flex-col items-center", className)} data-testid="chef-jadoo">
       <div className={cn("relative", expression.animation)}>
-        <div className="relative w-64 h-64 bg-gradient-to-br from-[hsl(200,80%,65%)] to-[hsl(200,60%,50%)] rounded-full flex items-center justify-center">
+        <div className="relative w-64 h-64 bg-gradient-to-br from-[hsl(190,60%,55%)] to-[hsl(190,60%,45%)] rounded-full flex items-center justify-center">
           <div className="absolute inset-0 rounded-full opacity-30">
-            <div className="absolute w-8 h-8 bg-[hsl(200,70%,45%)] rounded-full top-8 left-12"></div>
-            <div className="absolute w-6 h-6 bg-[hsl(200,70%,45%)] rounded-full top-16 right-16"></div>
-            <div className="absolute w-10 h-10 bg-[hsl(200,70%,45%)] rounded-full bottom-12 left-20"></div>
-            <div className="absolute w-7 h-7 bg-[hsl(200,70%,45%)] rounded-full bottom-20 right-12"></div>
+            <div className="absolute w-8 h-8 bg-[hsl(190,55%,35%)] rounded-full top-8 left-12"></div>
+            <div className="absolute w-6 h-6 bg-[hsl(190,55%,35%)] rounded-full top-16 right-16"></div>
+            <div className="absolute w-10 h-10 bg-[hsl(190,55%,35%)] rounded-full bottom-12 left-20"></div>
+            <div className="absolute w-7 h-7 bg-[hsl(190,55%,35%)] rounded-full bottom-20 right-12"></div>
           </div>
           
-          <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-40 h-28 bg-white rounded-t-full border-4 border-[hsl(25,95%,60%)]">
+          <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-40 h-28 bg-white rounded-t-full border-4 border-white">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-20 bg-white rounded-t-full"></div>
           </div>
           

@@ -7,6 +7,7 @@ import MicrophoneButton from "@/components/MicrophoneButton";
 import PhraseDisplay from "@/components/PhraseDisplay";
 import RecipeCard from "@/components/RecipeCard";
 import SillyItem from "@/components/SillyItem";
+import BackgroundDecor from "@/components/BackgroundDecor";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
@@ -330,15 +331,16 @@ export default function Game() {
 
   if (isGameComplete) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
-        <div className="max-w-2xl w-full bg-card rounded-3xl p-12 border-4 border-card-border shadow-2xl text-center">
-          <h2 className="text-5xl font-bold text-primary mb-6">🎉 Kamaal Kar Diya! 🎉</h2>
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8 relative">
+        <BackgroundDecor />
+        <div className="max-w-2xl w-full bg-card rounded-3xl p-12 shadow-2xl text-center relative z-10">
+          <h2 className="text-5xl font-bold text-[hsl(120,80%,40%)] mb-6">🎉 Kamaal Kar Diya! 🎉</h2>
           <p className="text-2xl text-card-foreground mb-4">You helped Chef Jadoo make delicious Pav Bhaji!</p>
           <div className="text-9xl my-8 animate-bounce-gentle">🥘</div>
           <Button
             size="lg"
             onClick={handleRestart}
-            className="text-2xl px-12 py-6 h-auto"
+            className="text-2xl px-12 py-6 h-auto bg-[hsl(120,80%,50%)] hover:bg-[hsl(120,80%,45%)] text-white"
             data-testid="button-restart"
           >
             Make it Again!
@@ -349,59 +351,61 @@ export default function Game() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex gap-6 p-6">
-      <div className="w-80 flex-shrink-0">
+    <div className="min-h-screen bg-background flex gap-6 p-6 relative">
+      <BackgroundDecor />
+      
+      <div className="w-80 flex-shrink-0 relative z-10">
         <RecipeCard steps={recipeSteps} currentIndex={recipeStepIndex} />
       </div>
 
-      <div className="flex-1 flex flex-col justify-between">
-        <div className="flex flex-col items-center mt-8">
-          <ChefJadoo state={chefState} />
-          <SpeechBubble className="mt-8 max-w-2xl">
-            <div className="text-2xl">{chefMessage}</div>
-            <div className="mt-3 text-xl">I need a {currentIngredient.englishName.toLowerCase()}!</div>
-            <div className="mt-3 text-chart-2 font-bold text-3xl">
-              Say: "{currentIngredient.phrase}"
-            </div>
-          </SpeechBubble>
-        </div>
-
-        <div className="relative flex justify-center">
-          <CookingPot isSuccess={showSparkles} isShaking={shaking} />
-          {sillyItem && (
-            <SillyItem
-              emoji={sillyItem.emoji}
-              name={sillyItem.name}
-              isEntering={sillyEntering}
-              isExiting={sillyExiting}
-              className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-            />
-          )}
-        </div>
-
-        <div className="flex flex-col items-center gap-8 mb-8">
-          <div className="flex gap-8 justify-center">
-            {displayedIngredients.map((ingredient) => (
-              <IngredientCard
-                key={ingredient.id}
-                emoji={ingredient.emoji}
-                englishName={ingredient.englishName}
-                hindiName={ingredient.hindiName}
-              />
-            ))}
+      <div className="flex-1 flex flex-col relative z-10">
+        <div className="flex-1 flex flex-col justify-between pb-6">
+          <div className="flex flex-col items-center mt-8">
+            <ChefJadoo state={chefState} />
+            <SpeechBubble className="mt-8 max-w-2xl">
+              <div className="text-2xl">{chefMessage}</div>
+            </SpeechBubble>
           </div>
 
-          <PhraseDisplay
-            hindiPhrase={currentIngredient.phrase}
-            englishTranslation={currentIngredient.translation}
-            isActive={gameState === "listening"}
-          />
+          <div className="relative flex justify-center">
+            <CookingPot isSuccess={showSparkles} isShaking={shaking} />
+            {sillyItem && (
+              <SillyItem
+                emoji={sillyItem.emoji}
+                name={sillyItem.name}
+                isEntering={sillyEntering}
+                isExiting={sillyExiting}
+                className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+              />
+            )}
+          </div>
+        </div>
 
-          <MicrophoneButton
-            isListening={gameState === "listening"}
-            onClick={handleMicClick}
-            disabled={gameState === "success" || gameState === "mistake"}
-          />
+        <div className="bg-[hsl(45,95%,70%)] rounded-t-3xl p-8 shadow-[0_-4px_20px_rgba(0,0,0,0.15)]">
+          <div className="flex flex-col items-center gap-6">
+            <div className="flex gap-8 justify-center">
+              {displayedIngredients.map((ingredient) => (
+                <IngredientCard
+                  key={ingredient.id}
+                  emoji={ingredient.emoji}
+                  englishName={ingredient.englishName}
+                  hindiName={ingredient.hindiName}
+                />
+              ))}
+            </div>
+
+            <PhraseDisplay
+              hindiPhrase={currentIngredient.phrase}
+              englishTranslation={currentIngredient.translation}
+              isActive={gameState === "listening"}
+            />
+
+            <MicrophoneButton
+              isListening={gameState === "listening"}
+              onClick={handleMicClick}
+              disabled={gameState === "success" || gameState === "mistake"}
+            />
+          </div>
         </div>
       </div>
     </div>
