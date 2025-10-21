@@ -48,7 +48,7 @@
 
   --popover-border: 270 12% 80%;
 
-  --primary: 190 60% 50%;
+  --primary: 210 70% 55%;
 
   --primary-foreground: 0 0% 100%;
 
@@ -81,7 +81,7 @@
   --font-mono: Menlo, monospace;
   --radius: 1.5rem;
   
-  --chef-blue: 190 60% 50%;
+  --chef-blue: 210 70% 55%;
   --counter-yellow: 45 95% 70%;
   --pot-purple: 270 70% 45%;
   --orange-accent: 25 95% 60%;
@@ -484,5 +484,51 @@
     width: 60px;
     height: 60px;
     filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+  }
+
+  @keyframes vigorous-bubble {
+    0% {
+      transform: translateY(0) scale(0.3);
+      opacity: 0.8;
+    }
+    25% {
+      transform: translateY(-30px) scale(0.6);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(-60px) scale(0.9);
+      opacity: 0.8;
+    }
+    75% {
+      transform: translateY(-90px) scale(1.1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(-130px) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  .animate-vigorous-bubble {
+    animation: vigorous-bubble 0.8s ease-out infinite;
+  }
+
+  @keyframes stink-cloud {
+    0% {
+      transform: translateY(0) scale(0.3) rotate(-5deg);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translateY(-40px) scale(0.8) rotate(5deg);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(-80px) scale(1.2) rotate(-5deg);
+      opacity: 0;
+    }
+  }
+
+  .animate-stink-cloud {
+    animation: stink-cloud 2.5s ease-out infinite;
   }
 }

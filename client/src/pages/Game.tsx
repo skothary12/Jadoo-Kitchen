@@ -99,41 +99,50 @@ interface SillyIngredient {
   keywords: string[];
 }
 
-const sillyIngredients: SillyIngredient[] = [
+interface SillyIngredientWithColor extends SillyIngredient {
+  color: string;
+}
+
+const sillyIngredients: SillyIngredientWithColor[] = [
   { 
     id: "aankh", 
     svgId: "svg-aankh", 
     englishName: "Eyeball",
     hindiName: "aankh",
-    keywords: ["aankh", "आंख", "ankh", "eye", "eyeball"]
+    keywords: ["aankh", "आंख", "ankh", "eye", "eyeball"],
+    color: "#3498db" // Blue for eyeball
   },
   { 
     id: "keeda", 
     svgId: "svg-keeda", 
     englishName: "Worm",
     hindiName: "keeda",
-    keywords: ["keeda", "कीड़ा", "kida", "worm", "insect"]
+    keywords: ["keeda", "कीड़ा", "kida", "worm", "insect"],
+    color: "#e91e63" // Pink for worm
   },
   { 
     id: "mendhak", 
     svgId: "svg-mendhak", 
     englishName: "Frog",
     hindiName: "mendhak",
-    keywords: ["mendhak", "मेंढक", "medhak", "frog"]
+    keywords: ["mendhak", "मेंढक", "medhak", "frog"],
+    color: "#2ecc71" // Green for frog
   },
   { 
     id: "joota", 
     svgId: "svg-joota", 
     englishName: "Shoe",
     hindiName: "joota",
-    keywords: ["joota", "जूता", "juta", "shoe"]
+    keywords: ["joota", "जूता", "juta", "shoe"],
+    color: "#8b4513" // Brown for shoe
   },
   { 
     id: "topi", 
     svgId: "svg-topi", 
     englishName: "Hat",
     hindiName: "topi",
-    keywords: ["topi", "टोपी", "hat", "cap"]
+    keywords: ["topi", "टोपी", "hat", "cap"],
+    color: "#9b59b6" // Purple for hat
   },
 ];
 
@@ -152,6 +161,8 @@ export default function Game() {
   const [sillyExiting, setSillyExiting] = useState(false);
   const [displayedIngredients, setDisplayedIngredients] = useState<any[]>([]);
   const [isGameComplete, setIsGameComplete] = useState(false);
+  const [isBubbling, setIsBubbling] = useState(false);
+  const [stinkColor, setStinkColor] = useState<string | undefined>(undefined);
 
   const recognitionRef = useRef<any>(null);
   const recipeStepIndexRef = useRef(0);
@@ -211,6 +222,10 @@ export default function Game() {
     const randomSilly = shuffle(sillyIngredients)[0];
     setSillyItem({ svgId: randomSilly.svgId, name: randomSilly.englishName });
     setSillyEntering(true);
+    
+    // Set bubbling and stink color
+    setIsBubbling(true);
+    setStinkColor(randomSilly.color);
 
     setTimeout(() => {
       setShaking(false);
@@ -220,6 +235,8 @@ export default function Game() {
       setTimeout(() => {
         setSillyItem(null);
         setSillyExiting(false);
+        setIsBubbling(false);
+        setStinkColor(undefined);
         setJadooMood("happy");
         setSpeechText("Theek hai!");
         setIsProcessing(false);
@@ -370,7 +387,13 @@ export default function Game() {
           </div>
 
           <div className="relative flex justify-center items-center flex-shrink-0 mb-5" data-testid="pot-container">
-            <CookingPot isSuccess={showSparkles} isShaking={shaking} className="scale-[0.45]" />
+            <CookingPot 
+              isSuccess={showSparkles} 
+              isShaking={shaking} 
+              isBubbling={isBubbling}
+              stinkColor={stinkColor}
+              className="scale-[0.45]" 
+            />
             {sillyItem && (
               <SillyItem
                 svgId={sillyItem.svgId}
