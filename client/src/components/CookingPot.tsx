@@ -19,32 +19,87 @@ export default function CookingPot({
   return (
     <div className={cn("relative flex items-center justify-center", className)} data-testid="cooking-pot">
       <div className={cn("relative", isShaking && "animate-shake")}>
-        <div className="relative w-96 h-80">
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-72 h-48 bg-gradient-to-b from-[hsl(270,70%,50%)] to-[hsl(270,70%,40%)] rounded-b-[100px] border-8 border-[hsl(270,75%,35%)]">
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-80 h-12 bg-gradient-to-b from-[hsl(270,70%,50%)] to-[hsl(270,70%,40%)] rounded-t-3xl border-8 border-t-[hsl(270,75%,35%)] border-x-[hsl(270,75%,35%)] border-b-0"></div>
-            
-            <div className="absolute -left-12 top-8 w-16 h-20 bg-gradient-to-b from-[hsl(270,70%,50%)] to-[hsl(270,70%,40%)] rounded-l-full border-8 border-r-0 border-[hsl(270,75%,35%)]"></div>
-            <div className="absolute -right-12 top-8 w-16 h-20 bg-gradient-to-b from-[hsl(270,70%,50%)] to-[hsl(270,70%,40%)] rounded-r-full border-8 border-l-0 border-[hsl(270,75%,35%)]"></div>
-            
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 w-56 h-32 overflow-hidden">
-              {isBubbling ? (
-                <>
-                  <div className="animate-vigorous-bubble absolute bottom-0 left-4 w-16 h-16 rounded-full" style={{ backgroundColor: stinkColor || '#e91e63' }}></div>
-                  <div className="animate-vigorous-bubble [animation-delay:0.1s] absolute bottom-0 left-16 w-14 h-14 rounded-full" style={{ backgroundColor: stinkColor || '#e91e63' }}></div>
-                  <div className="animate-vigorous-bubble [animation-delay:0.2s] absolute bottom-0 right-16 w-18 h-18 rounded-full" style={{ backgroundColor: stinkColor || '#e91e63' }}></div>
-                  <div className="animate-vigorous-bubble [animation-delay:0.3s] absolute bottom-0 right-4 w-12 h-12 rounded-full" style={{ backgroundColor: stinkColor || '#e91e63' }}></div>
-                  <div className="animate-vigorous-bubble [animation-delay:0.15s] absolute bottom-0 left-1/2 w-20 h-20 rounded-full" style={{ backgroundColor: stinkColor || '#e91e63' }}></div>
-                </>
-              ) : (
-                <>
-                  <div className="animate-bubble absolute bottom-0 left-8 w-12 h-12 bg-[hsl(45,95%,70%)]/40 rounded-full"></div>
-                  <div className="animate-bubble [animation-delay:0.3s] absolute bottom-0 right-12 w-10 h-10 bg-[hsl(45,95%,70%)]/40 rounded-full"></div>
-                  <div className="animate-bubble [animation-delay:0.6s] absolute bottom-0 left-1/2 w-8 h-8 bg-[hsl(45,95%,70%)]/40 rounded-full"></div>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
+        <svg viewBox="0 0 300 280" className="w-full h-full" style={{ filter: 'drop-shadow(0px 8px 6px rgba(0,0,0,0.2))' }}>
+          <defs>
+            <ellipse id="potOpening" cx="150" cy="80" rx="100" ry="15"/>
+          </defs>
+          
+          <path
+            fill="#7c4a8d"
+            d="M 50,80 Q 45,85 45,95 L 45,180 Q 45,200 60,210 L 240,210 Q 255,200 255,180 L 255,95 Q 255,85 250,80 Z"
+          />
+          
+          <path
+            fill="#9763a8"
+            d="M 40,75 Q 38,78 38,82 L 38,95 Q 38,100 42,103 L 258,103 Q 262,100 262,95 L 262,82 Q 262,78 260,75 Q 255,70 245,68 L 55,68 Q 45,70 40,75 Z"
+          />
+          
+          <path
+            fill="#7c4a8d"
+            stroke="#6b3d78"
+            strokeWidth="3"
+            d="M 260,100 Q 275,105 285,115 Q 290,125 285,140 Q 280,150 270,155 Q 265,157 262,150 L 260,120 Z"
+          />
+          
+          <ellipse cx="150" cy="68" rx="105" ry="18" fill="#9763a8"/>
+          
+          <ellipse cx="150" cy="95" rx="95" ry="12" fill={isBubbling ? (stinkColor || '#e91e63') : '#ffa500'} opacity="0.9"/>
+          
+          {!isBubbling && (
+            <>
+              <circle cx="130" cy="95" r="6" fill="#2ecc71" opacity="0.8"/>
+              <circle cx="165" cy="92" r="5" fill="#ff6347" opacity="0.8"/>
+              <circle cx="145" cy="98" r="4" fill="#2ecc71" opacity="0.8"/>
+              <circle cx="175" cy="96" r="5" fill="#2ecc71" opacity="0.8"/>
+              <circle cx="155" cy="94" r="6" fill="#ff6347" opacity="0.8"/>
+            </>
+          )}
+          
+          {isBubbling ? (
+            <>
+              <circle className="animate-vigorous-bubble" cx="120" cy="95" r="8" fill={stinkColor} opacity="0.7"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.1s]" cx="150" cy="95" r="10" fill={stinkColor} opacity="0.7"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.2s]" cx="180" cy="95" r="7" fill={stinkColor} opacity="0.7"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.15s]" cx="135" cy="95" r="9" fill={stinkColor} opacity="0.7"/>
+              <circle className="animate-vigorous-bubble [animation-delay:0.25s]" cx="165" cy="95" r="8" fill={stinkColor} opacity="0.7"/>
+            </>
+          ) : (
+            <>
+              <circle className="animate-bubble" cx="125" cy="95" r="4" fill="#ffcc00" opacity="0.5"/>
+              <circle className="animate-bubble [animation-delay:0.3s]" cx="170" cy="95" r="5" fill="#ffcc00" opacity="0.5"/>
+              <circle className="animate-bubble [animation-delay:0.6s]" cx="150" cy="95" r="3" fill="#ffcc00" opacity="0.5"/>
+            </>
+          )}
+          
+          {!isBubbling && (
+            <>
+              <path 
+                d="M 140,50 Q 135,35 140,20" 
+                stroke="#ffffff" 
+                strokeWidth="3" 
+                fill="none" 
+                opacity="0.8"
+                strokeLinecap="round"
+              />
+              <path 
+                d="M 150,55 Q 148,38 150,22" 
+                stroke="#ffffff" 
+                strokeWidth="3" 
+                fill="none" 
+                opacity="0.7"
+                strokeLinecap="round"
+              />
+              <path 
+                d="M 160,52 Q 162,36 160,18" 
+                stroke="#ffffff" 
+                strokeWidth="3" 
+                fill="none" 
+                opacity="0.8"
+                strokeLinecap="round"
+              />
+            </>
+          )}
+        </svg>
       </div>
 
       {stinkColor && (
