@@ -1,0 +1,25 @@
+Please generate a 2D vector illustration of a friendly monster chef named Jadoo. The style should be a modern, flat-design storybook illustration for children, characterized by clean lines, vibrant colors, and simple shapes. He should not look scary or aggressive in any way.
+
+Here are the specific details for his appearance:
+
+1. Overall Appearance and Body:
+
+Shape: Jadoo has a large, soft, pear-shaped body. He is wide at the bottom and slightly narrower at the top. His silhouette should look shaggy and hand-drawn, with uneven tufts of fur sticking out, especially around his sides and shoulders.
+Texture: He is covered in soft, shaggy fur. Do not render individual hairs; instead, represent the texture through his uneven outline.
+Posture: He is standing, slightly hunched over as if looking into a pot. His arms are thick and simple, ending in large, paw-like hands with four simple, rounded fingers.
+2. Color Palette:
+
+Main Body Color: His fur is a vibrant, medium-light teal blue (hex code #008dc9).
+Shading: Use a two-tone shading technique for depth. The main body is the primary teal blue, but add subtle areas of a slightly darker, desaturated blue (hex code #0072a1) along the edges of his body, under his arms, and on his far side to give him volume. There are no complex gradients, only these two distinct shades of blue.
+3. Facial Features (This is the most important part for his personality):
+
+Expression: His default expression is one of friendly, mild confusion or worry.
+Eyes: He has two large, vertically oval-shaped white eyes. They are set wide apart.
+Pupils: Inside each eye is a simple, solid black circular pupil. The pupils should be positioned looking slightly upwards and inwards, reinforcing his worried and questioning look.
+Eyebrows: Above his eyes are two simple, thick, curved black lines that act as sad eyebrows. They should be tilted inwards, with the outer edges higher than the inner edges.
+Nose: Positioned between and slightly below his eyes is a simple, perfectly round, bright orange nose (hex code #f36e21).
+Mouth: His mouth is a small, simple, downturned "w" shape, drawn with a single, thick, dark line. It should clearly convey a look of concern.
+Ears/Horns: On the top of his head, on either side, are two small, pointy tufts of fur that look like little horns or ears.
+4. Clothing and Accessories:
+
+Chef's Hat: He wears a classic, puffy white chef's hat (a toque) perched neatly on his head between his ear-tufts. The hat should be clean and white, with a simple flat band at the bottom.
