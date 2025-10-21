@@ -1,0 +1,29 @@
+let's create the first level of a fun educational game for kids called 'Chef Jadoo's Silly Kitchen.'
+
+The main character is Chef Jadoo, who is a big, goofy, and friendly monster wearing a chef's hat. The goal of the game is to help him cook a meal by teaching kids how to say simple phrases in Hindi/Urdu.
+
+Here's how the game should work:
+
+The screen shows Chef Jadoo next to his big, magical cooking pot. At the bottom of the screen, there are a few picture-ingredients on a shelf, like a potato (aloo), a banana (kela), and an apple (seb).
+
+The game will then prompt the child with a clear request. For example, a speech bubble from Chef Jadoo will appear saying, "I need a potato! Say: 'Mujhe aloo chahiye.'"
+
+The child then has to press a microphone button and try to say the phrase "Mujhe aloo chahiye" out loud.
+
+If the child says the phrase correctly:
+
+The potato should animate and fly from the shelf right into the magical pot.
+The pot should make a happy, bubbling sound with some sparkles.
+Chef Jadoo should look excited and celebrate! The game then moves to the next ingredient.
+And here's the silly part: If the child says the wrong thing:
+
+Chef Jadoo should look very confused.
+A random, wacky item that wasn't on the shelf—like a shoe, a hat, or a rubber chicken—should hilariously fly into the pot instead.
+The pot should make a funny 'clank!' or 'bonk!' noise, and then the wacky item should immediately pop back out.
+A gentle, encouraging voice or message should then guide the child: "Oops! That's a shoe, not a potato. Let's try again! Say: 'Mujhe aloo chahiye.'" The game should repeat the prompt until the child gets it right, always being positive and fun.
+Important things to remember for this first level:
+
+All instructions for the player should be in English. Only the phrase they need to speak is in Hindi/Urdu.
+Use very simple, common, singular nouns for the ingredients.
+The whole experience needs to be very visual, with lots of fun animations and sounds to give immediate feedback.
+This should be a web-based game built with HTML, CSS, and JavaScript that can run on a platform like Replit, using the browser's speech recognition technology.
