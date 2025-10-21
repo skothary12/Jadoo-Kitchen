@@ -21,7 +21,11 @@ interface Ingredient {
   translation: string;
 }
 
-const allIngredients: Ingredient[] = [
+interface IngredientWithKeywords extends Ingredient {
+  keywords: string[];
+}
+
+const allIngredients: IngredientWithKeywords[] = [
   {
     id: "aloo",
     svgId: "svg-aloo",
@@ -29,6 +33,7 @@ const allIngredients: Ingredient[] = [
     hindiName: "aloo",
     phrase: "Mujhe aloo chahiye",
     translation: "I need a potato",
+    keywords: ["aloo", "आलू", "potato"],
   },
   {
     id: "tamatar",
@@ -37,6 +42,7 @@ const allIngredients: Ingredient[] = [
     hindiName: "tamatar",
     phrase: "Mujhe tamatar chahiye",
     translation: "I need a tomato",
+    keywords: ["tamatar", "टमाटर", "tomato"],
   },
   {
     id: "pyaaz",
@@ -45,6 +51,7 @@ const allIngredients: Ingredient[] = [
     hindiName: "pyaaz",
     phrase: "Mujhe pyaaz chahiye",
     translation: "I need an onion",
+    keywords: ["pyaaz", "प्याज", "onion"],
   },
   {
     id: "matar",
@@ -53,6 +60,7 @@ const allIngredients: Ingredient[] = [
     hindiName: "matar",
     phrase: "Mujhe matar chahiye",
     translation: "I need peas",
+    keywords: ["matar", "मटर", "peas"],
   },
   {
     id: "masala",
@@ -61,6 +69,7 @@ const allIngredients: Ingredient[] = [
     hindiName: "masala",
     phrase: "Mujhe masala chahiye",
     translation: "I need spices",
+    keywords: ["masala", "मसाला", "spices"],
   },
   {
     id: "makkhan",
@@ -69,6 +78,7 @@ const allIngredients: Ingredient[] = [
     hindiName: "makkhan",
     phrase: "Mujhe makkhan chahiye",
     translation: "I need butter",
+    keywords: ["makkhan", "मक्खन", "butter"],
   },
 ];
 
@@ -171,13 +181,16 @@ export default function Game() {
   const handleSpeechResult = useCallback(
     (event: any) => {
       setIsListening(false);
-      const transcript = event.results[0][0].transcript.toLowerCase().trim();
+      const transcript = event.results[0][0].transcript.trim();
       console.log("Speech transcript:", transcript);
 
       const target = recipeSteps[recipeStepIndex];
-      const keywords = [target.hindiName, target.hindiName.toLowerCase()];
-
-      const isCorrect = keywords.some((keyword) => transcript.includes(keyword));
+      
+      // Check if transcript contains any of the target's keywords (Devanagari or romanized)
+      const isCorrect = target.keywords.some((keyword) => 
+        transcript.toLowerCase().includes(keyword.toLowerCase()) || 
+        transcript.includes(keyword)
+      );
 
       if (isCorrect) {
         handleCorrectAnswer();
