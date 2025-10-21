@@ -86,6 +86,19 @@ const allIngredients: Ingredient[] = [
   },
 ];
 
+const ingredientKeywords: Record<string, string[]> = {
+  aloo: ["आलू", "aloo", "alu", "potato", "पोटैटो", "पोटेटो"],
+  tamatar: ["टमाटर", "tamatar", "tomato", "टोमैटो"],
+  pyaaz: ["प्याज", "प्याज़", "pyaaz", "pyaz", "onion", "अनियन"],
+  matar: ["मटर", "matar", "peas", "पीज़", "पीज"],
+  makkhan: ["मक्खन", "मक्खान", "makkhan", "makhan", "butter", "बटर"],
+  masala: ["मसाला", "masala", "spice", "spices", "स्पाइस", "स्पाइसेस"],
+  pav: ["पाव", "pav", "bread", "ब्रेड"],
+  gobi: ["गोभी", "gobi", "cauliflower", "कॉलीफ्लावर"],
+};
+
+const needPhrases = ["चाहिए", "चाहिये", "chahiye", "chahye", "need", "नीड"];
+
 const recipeSteps: Ingredient[] = [
   allIngredients[0], // aloo
   allIngredients[1], // tamatar
@@ -184,16 +197,29 @@ export default function Game() {
   };
 
   const handleSpeechResult = (transcript: string) => {
-    const normalized = transcript.replace(/[^\w\s]/gi, '').toLowerCase();
-    const expectedWords = currentIngredient.hindiName.toLowerCase();
+    const normalized = transcript
+      .toLowerCase()
+      .trim()
+      .replace(/[।॥,.!?;:'"]/g, ' ')
+      .replace(/\s+/g, ' ');
     
-    if (normalized.includes(expectedWords) || normalized.includes('chahiye')) {
-      const words = normalized.split(/\s+/);
-      if (words.some(word => word.includes(expectedWords.substring(0, 3)))) {
-        handleSuccess();
-      } else {
-        handleMistake();
-      }
+    console.log('Normalized transcript:', normalized);
+    
+    const ingredientMatches = ingredientKeywords[currentIngredient.id] || [];
+    const hasIngredient = ingredientMatches.some(keyword => 
+      normalized.includes(keyword.toLowerCase())
+    );
+    
+    const hasNeedPhrase = needPhrases.some(phrase => 
+      normalized.includes(phrase.toLowerCase())
+    );
+    
+    console.log('Ingredient match:', hasIngredient, 'Need phrase:', hasNeedPhrase);
+    
+    if (hasIngredient && hasNeedPhrase) {
+      handleSuccess();
+    } else if (hasIngredient) {
+      handleSuccess();
     } else {
       handleMistake();
     }
@@ -292,6 +318,14 @@ export default function Game() {
     setShowSparkles(false);
     setShaking(false);
     setSillyItem(null);
+    setTimeout(() => {
+      if (recipeSteps[0]) {
+        const distractors = allIngredients.filter(i => i.id !== recipeSteps[0].id);
+        const shuffledDistractors = shuffleArray(distractors).slice(0, 2);
+        const itemsToShow = shuffleArray([recipeSteps[0], ...shuffledDistractors]);
+        setDisplayedIngredients(itemsToShow);
+      }
+    }, 0);
   };
 
   if (isGameComplete) {
