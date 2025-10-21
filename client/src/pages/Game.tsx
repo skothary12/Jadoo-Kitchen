@@ -228,14 +228,17 @@ export default function Game() {
       console.log("Speech transcript:", transcript);
 
       const target = recipeSteps[recipeStepIndex];
+      console.log("Looking for:", target.hindiName, "Keywords:", target.keywords);
       
       // Check if transcript contains any of the target's keywords (Devanagari or romanized)
-      const isCorrect = target.keywords.some((keyword) => 
+      const matchedKeyword = target.keywords.find((keyword) => 
         transcript.toLowerCase().includes(keyword.toLowerCase()) || 
         transcript.includes(keyword)
       );
+      
+      console.log("Matched keyword:", matchedKeyword);
 
-      if (isCorrect) {
+      if (matchedKeyword) {
         handleCorrectAnswer();
       } else {
         // Check if they said a silly ingredient
