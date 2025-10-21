@@ -33,7 +33,7 @@ const allIngredients: IngredientWithKeywords[] = [
     hindiName: "aloo",
     phrase: "Mujhe aloo chahiye",
     translation: "I need a potato",
-    keywords: ["aloo", "आलू", "alu", "आलु", "potato", "potatoes"],
+    keywords: ["aloo", "आलू", "alu", "आलु", "potato", "potatoes", "आलु"],
   },
   {
     id: "tamatar",
@@ -42,7 +42,7 @@ const allIngredients: IngredientWithKeywords[] = [
     hindiName: "tamatar",
     phrase: "Mujhe tamatar chahiye",
     translation: "I need a tomato",
-    keywords: ["tamatar", "टमाटर", "tamaatar", "टमाटर", "tomato", "tomatoes"],
+    keywords: ["tamatar", "टमाटर", "tamaatar", "tamatar", "tomato", "tomatoes", "टमाटर"],
   },
   {
     id: "pyaaz",
@@ -51,7 +51,7 @@ const allIngredients: IngredientWithKeywords[] = [
     hindiName: "pyaaz",
     phrase: "Mujhe pyaaz chahiye",
     translation: "I need an onion",
-    keywords: ["pyaaz", "प्याज", "pyaz", "onion", "onions"],
+    keywords: ["pyaaz", "प्याज", "pyaz", "प्यार", "प्यास", "piyaz", "onion", "onions"],
   },
   {
     id: "matar",
@@ -60,7 +60,7 @@ const allIngredients: IngredientWithKeywords[] = [
     hindiName: "matar",
     phrase: "Mujhe matar chahiye",
     translation: "I need peas",
-    keywords: ["matar", "मटर", "mattar", "mutter", "मटर", "peas", "pea"],
+    keywords: ["matar", "मटर", "mattar", "mutter", "मत्तर", "मत्र", "peas", "pea"],
   },
   {
     id: "masala",
@@ -69,7 +69,7 @@ const allIngredients: IngredientWithKeywords[] = [
     hindiName: "masala",
     phrase: "Mujhe masala chahiye",
     translation: "I need spices",
-    keywords: ["masala", "मसाला", "massala", "spices", "spice", "masaala"],
+    keywords: ["masala", "मसाला", "massala", "मसला", "मासाला", "spices", "spice", "masaala"],
   },
   {
     id: "makkhan",
@@ -78,7 +78,7 @@ const allIngredients: IngredientWithKeywords[] = [
     hindiName: "makkhan",
     phrase: "Mujhe makkhan chahiye",
     translation: "I need butter",
-    keywords: ["makkhan", "मक्खन", "makhan", "butter"],
+    keywords: ["makkhan", "मक्खन", "makhan", "मख्खन", "मक्खान", "butter"],
   },
 ];
 
