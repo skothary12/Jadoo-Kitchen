@@ -48,8 +48,17 @@ export default function SvgLibrary() {
       </symbol>
       
       <symbol id="svg-keeda" viewBox="0 0 100 100">
-        <path fill="#9b59b6" d="M20,60 C30,40,50,40,60,60 S70,80,80,60"/>
-        <circle fill="#000" cx="22" cy="58" r="3"/>
+        <path stroke="#e91e63" strokeWidth="8" d="M15,50 Q25,30 35,40 T55,50 T75,40 T95,50" strokeLinecap="round" fill="none"/>
+        <circle fill="#e91e63" stroke="#c2185b" strokeWidth="2" cx="15" cy="50" r="8"/>
+        <circle fill="#e91e63" stroke="#c2185b" strokeWidth="2" cx="35" cy="40" r="7"/>
+        <circle fill="#e91e63" stroke="#c2185b" strokeWidth="2" cx="55" cy="50" r="7"/>
+        <circle fill="#e91e63" stroke="#c2185b" strokeWidth="2" cx="75" cy="40" r="7"/>
+        <circle fill="#e91e63" stroke="#c2185b" strokeWidth="2" cx="95" cy="50" r="6"/>
+        <circle fill="#fff" cx="12" cy="48" r="2"/>
+        <circle fill="#000" cx="12" cy="48" r="1"/>
+        <circle fill="#fff" cx="18" cy="48" r="2"/>
+        <circle fill="#000" cx="18" cy="48" r="1"/>
+        <path stroke="#c2185b" strokeWidth="1.5" d="M8,45 L5,40 M8,45 L5,50" strokeLinecap="round" fill="none"/>
       </symbol>
       
       <symbol id="svg-mendhak" viewBox="0 0 100 100">
