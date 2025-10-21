@@ -5,9 +5,10 @@ import CookingPot from "@/components/CookingPot";
 import IngredientCard from "@/components/IngredientCard";
 import MicrophoneButton from "@/components/MicrophoneButton";
 import PhraseDisplay from "@/components/PhraseDisplay";
-import ProgressIndicator from "@/components/ProgressIndicator";
+import RecipeCard from "@/components/RecipeCard";
 import SillyItem from "@/components/SillyItem";
 import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
 
 interface Ingredient {
   id: string;
@@ -18,9 +19,9 @@ interface Ingredient {
   translation: string;
 }
 
-const ingredients: Ingredient[] = [
+const allIngredients: Ingredient[] = [
   {
-    id: "potato",
+    id: "aloo",
     emoji: "🥔",
     englishName: "Potato",
     hindiName: "aloo",
@@ -28,48 +29,107 @@ const ingredients: Ingredient[] = [
     translation: "I need a potato",
   },
   {
-    id: "banana",
-    emoji: "🍌",
-    englishName: "Banana",
-    hindiName: "kela",
-    phrase: "Mujhe kela chahiye",
-    translation: "I need a banana",
+    id: "tamatar",
+    emoji: "🍅",
+    englishName: "Tomato",
+    hindiName: "tamatar",
+    phrase: "Mujhe tamatar chahiye",
+    translation: "I need a tomato",
   },
   {
-    id: "apple",
-    emoji: "🍎",
-    englishName: "Apple",
-    hindiName: "seb",
-    phrase: "Mujhe seb chahiye",
-    translation: "I need an apple",
+    id: "pyaaz",
+    emoji: "🧅",
+    englishName: "Onion",
+    hindiName: "pyaaz",
+    phrase: "Mujhe pyaaz chahiye",
+    translation: "I need an onion",
+  },
+  {
+    id: "matar",
+    emoji: "🟢",
+    englishName: "Peas",
+    hindiName: "matar",
+    phrase: "Mujhe matar chahiye",
+    translation: "I need peas",
+  },
+  {
+    id: "makkhan",
+    emoji: "🧈",
+    englishName: "Butter",
+    hindiName: "makkhan",
+    phrase: "Mujhe makkhan chahiye",
+    translation: "I need butter",
+  },
+  {
+    id: "masala",
+    emoji: "🌶️",
+    englishName: "Spices",
+    hindiName: "masala",
+    phrase: "Mujhe masala chahiye",
+    translation: "I need spices",
+  },
+  {
+    id: "pav",
+    emoji: "🍞",
+    englishName: "Bread",
+    hindiName: "pav",
+    phrase: "Mujhe pav chahiye",
+    translation: "I need bread",
+  },
+  {
+    id: "gobi",
+    emoji: "🥦",
+    englishName: "Cauliflower",
+    hindiName: "gobi",
+    phrase: "Mujhe gobi chahiye",
+    translation: "I need cauliflower",
   },
 ];
 
-const sillyItems = [
-  { emoji: "👞", name: "shoe" },
-  { emoji: "🎩", name: "hat" },
-  { emoji: "🐔", name: "chicken" },
-  { emoji: "🧦", name: "sock" },
-  { emoji: "🎸", name: "guitar" },
+const recipeSteps: Ingredient[] = [
+  allIngredients[0], // aloo
+  allIngredients[1], // tamatar
+  allIngredients[2], // pyaaz
+  allIngredients[3], // matar
+  allIngredients[5], // masala
+  allIngredients[4], // makkhan
+];
+
+const wackyItems = [
+  { emoji: "👁️", name: "eyeball" },
+  { emoji: "🐛", name: "worm" },
+  { emoji: "🐸", name: "frog" },
+  { emoji: "👟", name: "shoe" },
+  { emoji: "🧢", name: "hat" },
 ];
 
 type GameState = "ready" | "listening" | "success" | "mistake";
 
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
 export default function Game() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
+  const [recipeStepIndex, setRecipeStepIndex] = useState(0);
   const [gameState, setGameState] = useState<GameState>("ready");
   const [chefState, setChefState] = useState<"happy" | "confused" | "celebrating">("happy");
+  const [chefMessage, setChefMessage] = useState("Let's cook Pav Bhaji!");
   const [showSparkles, setShowSparkles] = useState(false);
   const [shaking, setShaking] = useState(false);
   const [sillyItem, setSillyItem] = useState<{ emoji: string; name: string } | null>(null);
   const [sillyEntering, setSillyEntering] = useState(false);
   const [sillyExiting, setSillyExiting] = useState(false);
+  const [displayedIngredients, setDisplayedIngredients] = useState<Ingredient[]>([]);
+  const [isGameComplete, setIsGameComplete] = useState(false);
   const recognitionRef = useRef<any>(null);
   const { toast } = useToast();
 
-  const currentIngredient = ingredients[currentIndex];
-  const isGameComplete = currentIndex >= ingredients.length;
+  const currentIngredient = recipeSteps[recipeStepIndex];
 
   useEffect(() => {
     if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
@@ -96,10 +156,10 @@ export default function Game() {
       };
 
       recognitionRef.current.onend = () => {
-        setGameState("ready");
+        if (gameState === "listening") {
+          setGameState("ready");
+        }
       };
-    } else {
-      console.warn('Speech recognition not supported');
     }
 
     return () => {
@@ -107,14 +167,33 @@ export default function Game() {
         recognitionRef.current.stop();
       }
     };
-  }, [currentIndex]);
+  }, [recipeStepIndex, gameState]);
+
+  useEffect(() => {
+    if (!isGameComplete && currentIngredient) {
+      updateDisplayedIngredients();
+      setChefMessage("Theek hai!");
+    }
+  }, [recipeStepIndex, isGameComplete]);
+
+  const updateDisplayedIngredients = () => {
+    const distractors = allIngredients.filter(i => i.id !== currentIngredient.id);
+    const shuffledDistractors = shuffleArray(distractors).slice(0, 2);
+    const itemsToShow = shuffleArray([currentIngredient, ...shuffledDistractors]);
+    setDisplayedIngredients(itemsToShow);
+  };
 
   const handleSpeechResult = (transcript: string) => {
     const normalized = transcript.replace(/[^\w\s]/gi, '').toLowerCase();
     const expectedWords = currentIngredient.hindiName.toLowerCase();
     
     if (normalized.includes(expectedWords) || normalized.includes('chahiye')) {
-      handleSuccess();
+      const words = normalized.split(/\s+/);
+      if (words.some(word => word.includes(expectedWords.substring(0, 3)))) {
+        handleSuccess();
+      } else {
+        handleMistake();
+      }
     } else {
       handleMistake();
     }
@@ -123,6 +202,7 @@ export default function Game() {
   const handleSuccess = () => {
     setGameState("success");
     setChefState("celebrating");
+    setChefMessage("Shaabaash!");
     setShowSparkles(true);
     
     toast({
@@ -132,28 +212,25 @@ export default function Game() {
 
     setTimeout(() => {
       setShowSparkles(false);
-      setCompletedItems(prev => new Set(prev).add(currentIngredient.id));
       setChefState("happy");
       
-      if (currentIndex < ingredients.length - 1) {
-        setCurrentIndex(currentIndex + 1);
+      if (recipeStepIndex < recipeSteps.length - 1) {
+        setRecipeStepIndex(recipeStepIndex + 1);
         setGameState("ready");
       } else {
-        setGameState("ready");
-        toast({
-          title: "Level Complete! 🌟",
-          description: "You helped Chef Jadoo cook a delicious meal!",
-        });
+        setIsGameComplete(true);
+        setChefMessage("Yummy!");
       }
-    }, 2000);
+    }, 2500);
   };
 
   const handleMistake = () => {
     setGameState("mistake");
     setChefState("confused");
+    setChefMessage("Arre nahin!");
     setShaking(true);
     
-    const randomSilly = sillyItems[Math.floor(Math.random() * sillyItems.length)];
+    const randomSilly = wackyItems[Math.floor(Math.random() * wackyItems.length)];
     setSillyItem(randomSilly);
     setSillyEntering(true);
 
@@ -166,13 +243,14 @@ export default function Game() {
       setSillyExiting(true);
       toast({
         title: `Oops! That's a ${randomSilly.name}, not a ${currentIngredient.englishName.toLowerCase()}!`,
-        description: `Let's try again! Say: "${currentIngredient.phrase}"`,
+        description: `Try again! Say: "${currentIngredient.phrase}"`,
       });
     }, 1200);
 
     setTimeout(() => {
       setSillyExiting(false);
       setSillyItem(null);
+      setChefMessage("Phir se koshish karo!");
       setChefState("happy");
       setGameState("ready");
     }, 2500);
@@ -205,72 +283,92 @@ export default function Game() {
     }
   };
 
+  const handleRestart = () => {
+    setRecipeStepIndex(0);
+    setIsGameComplete(false);
+    setGameState("ready");
+    setChefState("happy");
+    setChefMessage("Let's cook Pav Bhaji!");
+    setShowSparkles(false);
+    setShaking(false);
+    setSillyItem(null);
+  };
+
   if (isGameComplete) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
-        <ChefJadoo state="celebrating" />
-        <SpeechBubble className="mt-8">
-          <div className="text-3xl font-bold">🎉 Amazing Work! 🎉</div>
-          <div className="mt-4 text-xl">You helped me cook a delicious meal!</div>
-          <div className="mt-2 text-lg text-muted-foreground">You learned {ingredients.length} new Hindi/Urdu phrases!</div>
-        </SpeechBubble>
+        <div className="max-w-2xl w-full bg-card rounded-3xl p-12 border-4 border-card-border shadow-2xl text-center">
+          <h2 className="text-5xl font-bold text-primary mb-6">🎉 Kamaal Kar Diya! 🎉</h2>
+          <p className="text-2xl text-card-foreground mb-4">You helped Chef Jadoo make delicious Pav Bhaji!</p>
+          <div className="text-9xl my-8 animate-bounce-gentle">🥘</div>
+          <Button
+            size="lg"
+            onClick={handleRestart}
+            className="text-2xl px-12 py-6 h-auto"
+            data-testid="button-restart"
+          >
+            Make it Again!
+          </Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-between p-8 overflow-hidden">
-      <div className="absolute top-8 right-8">
-        <ProgressIndicator total={ingredients.length} completed={completedItems.size} />
+    <div className="min-h-screen bg-background flex gap-6 p-6">
+      <div className="w-80 flex-shrink-0">
+        <RecipeCard steps={recipeSteps} currentIndex={recipeStepIndex} />
       </div>
 
-      <div className="flex flex-col items-center mt-12">
-        <ChefJadoo state={chefState} />
-        <SpeechBubble className="mt-8 max-w-2xl">
-          <div className="text-2xl">I need a {currentIngredient.englishName.toLowerCase()}!</div>
-          <div className="mt-3 text-chart-2 font-bold text-3xl">
-            Say: "{currentIngredient.phrase}"
-          </div>
-        </SpeechBubble>
-      </div>
-
-      <div className="relative">
-        <CookingPot isSuccess={showSparkles} isShaking={shaking} />
-        {sillyItem && (
-          <SillyItem
-            emoji={sillyItem.emoji}
-            name={sillyItem.name}
-            isEntering={sillyEntering}
-            isExiting={sillyExiting}
-            className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-          />
-        )}
-      </div>
-
-      <div className="flex flex-col items-center gap-8 mb-8">
-        <div className="flex gap-8">
-          {ingredients.map((ingredient) => (
-            <IngredientCard
-              key={ingredient.id}
-              emoji={ingredient.emoji}
-              englishName={ingredient.englishName}
-              hindiName={ingredient.hindiName}
-              isCompleted={completedItems.has(ingredient.id)}
-            />
-          ))}
+      <div className="flex-1 flex flex-col justify-between">
+        <div className="flex flex-col items-center mt-8">
+          <ChefJadoo state={chefState} />
+          <SpeechBubble className="mt-8 max-w-2xl">
+            <div className="text-2xl">{chefMessage}</div>
+            <div className="mt-3 text-xl">I need a {currentIngredient.englishName.toLowerCase()}!</div>
+            <div className="mt-3 text-chart-2 font-bold text-3xl">
+              Say: "{currentIngredient.phrase}"
+            </div>
+          </SpeechBubble>
         </div>
 
-        <PhraseDisplay
-          hindiPhrase={currentIngredient.phrase}
-          englishTranslation={currentIngredient.translation}
-          isActive={gameState === "listening"}
-        />
+        <div className="relative flex justify-center">
+          <CookingPot isSuccess={showSparkles} isShaking={shaking} />
+          {sillyItem && (
+            <SillyItem
+              emoji={sillyItem.emoji}
+              name={sillyItem.name}
+              isEntering={sillyEntering}
+              isExiting={sillyExiting}
+              className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            />
+          )}
+        </div>
 
-        <MicrophoneButton
-          isListening={gameState === "listening"}
-          onClick={handleMicClick}
-          disabled={gameState === "success" || gameState === "mistake"}
-        />
+        <div className="flex flex-col items-center gap-8 mb-8">
+          <div className="flex gap-8 justify-center">
+            {displayedIngredients.map((ingredient) => (
+              <IngredientCard
+                key={ingredient.id}
+                emoji={ingredient.emoji}
+                englishName={ingredient.englishName}
+                hindiName={ingredient.hindiName}
+              />
+            ))}
+          </div>
+
+          <PhraseDisplay
+            hindiPhrase={currentIngredient.phrase}
+            englishTranslation={currentIngredient.translation}
+            isActive={gameState === "listening"}
+          />
+
+          <MicrophoneButton
+            isListening={gameState === "listening"}
+            onClick={handleMicClick}
+            disabled={gameState === "success" || gameState === "mistake"}
+          />
+        </div>
       </div>
     </div>
   );
