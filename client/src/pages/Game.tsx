@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import ChefJadoo from "@/components/ChefJadoo";
 import SpeechBubble from "@/components/SpeechBubble";
 import CookingPot from "@/components/CookingPot";
@@ -55,14 +55,6 @@ const allIngredients: Ingredient[] = [
     translation: "I need peas",
   },
   {
-    id: "makkhan",
-    svgId: "svg-makkhan",
-    englishName: "Butter",
-    hindiName: "makkhan",
-    phrase: "Mujhe makkhan chahiye",
-    translation: "I need butter",
-  },
-  {
     id: "masala",
     svgId: "svg-masala",
     englishName: "Spices",
@@ -71,263 +63,195 @@ const allIngredients: Ingredient[] = [
     translation: "I need spices",
   },
   {
-    id: "pav",
-    svgId: "svg-topi",
-    englishName: "Bread",
-    hindiName: "pav",
-    phrase: "Mujhe pav chahiye",
-    translation: "I need bread",
-  },
-  {
-    id: "gobi",
-    svgId: "svg-gobi",
-    englishName: "Cauliflower",
-    hindiName: "gobi",
-    phrase: "Mujhe gobi chahiye",
-    translation: "I need cauliflower",
+    id: "makkhan",
+    svgId: "svg-makkhan",
+    englishName: "Butter",
+    hindiName: "makkhan",
+    phrase: "Mujhe makkhan chahiye",
+    translation: "I need butter",
   },
 ];
 
-const ingredientKeywords: Record<string, string[]> = {
-  aloo: ["आलू", "aloo", "alu", "potato", "पोटैटो", "पोटेटो"],
-  tamatar: ["टमाटर", "tamatar", "tomato", "टोमैटो"],
-  pyaaz: ["प्याज", "प्याज़", "pyaaz", "pyaz", "onion", "अनियन", "प्यार", "प्यास"],
-  matar: ["मटर", "matar", "peas", "पीज़", "पीज"],
-  makkhan: ["मक्खन", "मक्खान", "makkhan", "makhan", "butter", "बटर"],
-  masala: ["मसाला", "masala", "spice", "spices", "स्पाइस", "स्पाइसेस"],
-  pav: ["पाव", "pav", "bread", "ब्रेड"],
-  gobi: ["गोभी", "gobi", "cauliflower", "कॉलीफ्लावर"],
-};
-
-const needPhrases = ["चाहिए", "चाहिये", "chahiye", "chahye", "need", "नीड"];
-
-const recipeSteps: Ingredient[] = [
+const recipeSteps = [
   allIngredients[0], // aloo
   allIngredients[1], // tamatar
   allIngredients[2], // pyaaz
   allIngredients[3], // matar
-  allIngredients[5], // masala
-  allIngredients[4], // makkhan
+  allIngredients[4], // masala
+  allIngredients[5], // makkhan
 ];
 
-const wackyItems = [
-  { svgId: "svg-aankh", name: "eyeball" },
-  { svgId: "svg-keeda", name: "worm" },
-  { svgId: "svg-mendhak", name: "frog" },
-  { svgId: "svg-joota", name: "shoe" },
-  { svgId: "svg-topi", name: "hat" },
+const sillyIngredients = [
+  { id: "aankh", svgId: "svg-aankh", name: "Eyeball" },
+  { id: "keeda", svgId: "svg-keeda", name: "Worm" },
+  { id: "mendhak", svgId: "svg-mendhak", name: "Frog" },
+  { id: "joota", svgId: "svg-joota", name: "Shoe" },
+  { id: "topi", svgId: "svg-topi", name: "Hat" },
 ];
 
-type GameState = "ready" | "listening" | "success" | "mistake";
-
-function shuffleArray<T>(array: T[]): T[] {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
+const shuffle = <T,>(array: T[]): T[] => [...array].sort(() => Math.random() - 0.5);
 
 export default function Game() {
   const [recipeStepIndex, setRecipeStepIndex] = useState(0);
-  const [gameState, setGameState] = useState<GameState>("ready");
-  const [chefState, setChefState] = useState<"happy" | "confused" | "celebrating">("happy");
-  const [chefMessage, setChefMessage] = useState("Let's cook Pav Bhaji!");
-  const [showSparkles, setShowSparkles] = useState(false);
+  const [jadooMood, setJadooMood] = useState<"happy" | "confused" | "celebrating">("happy");
+  const [speechText, setSpeechText] = useState("Let's make Pav Bhaji!");
+  const [isListening, setIsListening] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
   const [shaking, setShaking] = useState(false);
+  const [showSparkles, setShowSparkles] = useState(false);
   const [sillyItem, setSillyItem] = useState<{ svgId: string; name: string } | null>(null);
   const [sillyEntering, setSillyEntering] = useState(false);
   const [sillyExiting, setSillyExiting] = useState(false);
   const [displayedIngredients, setDisplayedIngredients] = useState<Ingredient[]>([]);
   const [isGameComplete, setIsGameComplete] = useState(false);
+
   const recognitionRef = useRef<any>(null);
   const { toast } = useToast();
 
-  const currentIngredient = recipeSteps[recipeStepIndex];
+  const currentIngredient = recipeSteps[recipeStepIndex] || recipeSteps[0];
 
-  useEffect(() => {
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-      const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
-      recognitionRef.current = new SpeechRecognition();
-      recognitionRef.current.continuous = false;
-      recognitionRef.current.interimResults = false;
-      recognitionRef.current.lang = 'hi-IN';
+  const generateIngredientOptions = useCallback(() => {
+    const target = recipeSteps[recipeStepIndex];
+    const otherIngredients = allIngredients.filter((ing) => ing.id !== target.id);
+    const shuffledOthers = shuffle(otherIngredients);
+    const distractors = shuffledOthers.slice(0, 2);
+    return shuffle([target, ...distractors]);
+  }, [recipeStepIndex]);
 
-      recognitionRef.current.onresult = (event: any) => {
-        const transcript = event.results[0][0].transcript.toLowerCase();
-        console.log('Speech recognized:', transcript);
-        handleSpeechResult(transcript);
-      };
-
-      recognitionRef.current.onerror = (event: any) => {
-        console.error('Speech recognition error:', event.error);
-        setGameState("ready");
-        toast({
-          title: "Oops!",
-          description: "Could not hear you. Please try again!",
-          variant: "destructive",
-        });
-      };
-
-      recognitionRef.current.onend = () => {
-        if (gameState === "listening") {
-          setGameState("ready");
-        }
-      };
+  const nextStep = useCallback(() => {
+    if (recipeStepIndex >= recipeSteps.length) {
+      setIsGameComplete(true);
+      return;
     }
 
-    return () => {
-      if (recognitionRef.current) {
-        recognitionRef.current.stop();
-      }
-    };
-  }, [recipeStepIndex, gameState]);
+    const target = recipeSteps[recipeStepIndex];
+    setJadooMood("happy");
+    setSpeechText("Theek hai!");
+    setDisplayedIngredients(generateIngredientOptions());
+    setIsProcessing(false);
+  }, [recipeStepIndex, generateIngredientOptions]);
 
-  useEffect(() => {
-    if (!isGameComplete && currentIngredient) {
-      updateDisplayedIngredients();
-      setChefMessage("Theek hai!");
-    }
-  }, [recipeStepIndex, isGameComplete]);
-
-  const updateDisplayedIngredients = () => {
-    const distractors = allIngredients.filter(i => i.id !== currentIngredient.id);
-    const shuffledDistractors = shuffleArray(distractors).slice(0, 2);
-    const itemsToShow = shuffleArray([currentIngredient, ...shuffledDistractors]);
-    setDisplayedIngredients(itemsToShow);
-  };
-
-  const handleSpeechResult = (transcript: string) => {
-    const normalized = transcript
-      .toLowerCase()
-      .trim()
-      .replace(/[।॥,.!?;:'"]/g, ' ')
-      .replace(/\s+/g, ' ');
-    
-    console.log('Normalized transcript:', normalized);
-    
-    const ingredientMatches = ingredientKeywords[currentIngredient.id] || [];
-    const hasIngredient = ingredientMatches.some(keyword => 
-      normalized.includes(keyword.toLowerCase())
-    );
-    
-    const hasNeedPhrase = needPhrases.some(phrase => 
-      normalized.includes(phrase.toLowerCase())
-    );
-    
-    console.log('Ingredient match:', hasIngredient, 'Need phrase:', hasNeedPhrase);
-    
-    if (hasIngredient && hasNeedPhrase) {
-      handleSuccess();
-    } else if (hasIngredient) {
-      handleSuccess();
-    } else {
-      handleMistake();
-    }
-  };
-
-  const handleSuccess = () => {
-    setGameState("success");
-    setChefState("celebrating");
-    setChefMessage("Shaabaash!");
+  const handleCorrectAnswer = () => {
+    setIsProcessing(true);
+    setJadooMood("celebrating");
+    setSpeechText("Shaabaash!");
     setShowSparkles(true);
-    
-    toast({
-      title: "Great job! 🎉",
-      description: `You said it correctly!`,
-    });
 
     setTimeout(() => {
       setShowSparkles(false);
-      setChefState("happy");
-      
-      if (recipeStepIndex < recipeSteps.length - 1) {
-        setRecipeStepIndex(recipeStepIndex + 1);
-        setGameState("ready");
-      } else {
-        setIsGameComplete(true);
-        setChefMessage("Yummy!");
-      }
+      setRecipeStepIndex((prev) => prev + 1);
     }, 2500);
   };
 
-  const handleMistake = () => {
-    setGameState("mistake");
-    setChefState("confused");
-    setChefMessage("Arre nahin!");
+  const handleIncorrectAnswer = (wrongItem?: any) => {
+    setIsProcessing(true);
+    setJadooMood("confused");
+    setSpeechText("Arre nahin!");
     setShaking(true);
-    
-    const randomSilly = wackyItems[Math.floor(Math.random() * wackyItems.length)];
+
+    const randomSilly = shuffle(sillyIngredients)[0];
     setSillyItem(randomSilly);
     setSillyEntering(true);
 
     setTimeout(() => {
-      setSillyEntering(false);
       setShaking(false);
-    }, 700);
-
-    setTimeout(() => {
+      setSillyEntering(false);
       setSillyExiting(true);
-      toast({
-        title: `Oops! That's a ${randomSilly.name}, not a ${currentIngredient.englishName.toLowerCase()}!`,
-        description: `Try again! Say: "${currentIngredient.phrase}"`,
-      });
-    }, 1200);
 
-    setTimeout(() => {
-      setSillyExiting(false);
-      setSillyItem(null);
-      setChefMessage("Phir se koshish karo!");
-      setChefState("happy");
-      setGameState("ready");
-    }, 2500);
+      setTimeout(() => {
+        setSillyItem(null);
+        setSillyExiting(false);
+        setJadooMood("happy");
+        setSpeechText("Theek hai!");
+        setIsProcessing(false);
+      }, 800);
+    }, 2000);
   };
 
-  const handleMicClick = () => {
-    if (isGameComplete) return;
-    
-    if (gameState === "listening") {
-      if (recognitionRef.current) {
-        recognitionRef.current.stop();
-      }
-      setGameState("ready");
-    } else if (gameState === "ready") {
-      if (recognitionRef.current) {
-        setGameState("listening");
-        try {
-          recognitionRef.current.start();
-        } catch (error) {
-          console.error('Error starting recognition:', error);
-          setGameState("ready");
-        }
+  const handleSpeechResult = useCallback(
+    (event: any) => {
+      setIsListening(false);
+      const transcript = event.results[0][0].transcript.toLowerCase().trim();
+      console.log("Speech transcript:", transcript);
+
+      const target = recipeSteps[recipeStepIndex];
+      const keywords = [target.hindiName, target.hindiName.toLowerCase()];
+
+      const isCorrect = keywords.some((keyword) => transcript.includes(keyword));
+
+      if (isCorrect) {
+        handleCorrectAnswer();
       } else {
+        handleIncorrectAnswer();
+      }
+    },
+    [recipeStepIndex]
+  );
+
+  useEffect(() => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    
+    if (!SpeechRecognition) {
+      console.error("Speech recognition not supported.");
+      toast({
+        title: "Browser not supported",
+        description: "Please use Chrome or Safari for speech recognition.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "hi-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onresult = handleSpeechResult;
+    recognition.onend = () => setIsListening(false);
+    recognition.onerror = (event: any) => {
+      console.error("Speech recognition error:", event.error);
+      setIsListening(false);
+      if (event.error !== "no-speech" && event.error !== "aborted") {
         toast({
-          title: "Speech Recognition Not Available",
-          description: "Your browser doesn't support speech recognition. Try Chrome or Edge!",
-          variant: "destructive",
+          title: "Could not hear you",
+          description: "Please try speaking again.",
         });
       }
+    };
+
+    recognitionRef.current = recognition;
+
+    nextStep();
+  }, []);
+
+  useEffect(() => {
+    if (recipeStepIndex > 0 && recipeStepIndex < recipeSteps.length) {
+      nextStep();
+    }
+  }, [recipeStepIndex, nextStep]);
+
+  const handleMicClick = () => {
+    if (isListening || isProcessing || !recognitionRef.current) return;
+    
+    setIsListening(true);
+    try {
+      recognitionRef.current.start();
+    } catch (error) {
+      console.error("Failed to start recognition:", error);
+      setIsListening(false);
+      toast({
+        title: "Could not start microphone",
+        description: "Please try again.",
+      });
     }
   };
 
   const handleRestart = () => {
     setRecipeStepIndex(0);
     setIsGameComplete(false);
-    setGameState("ready");
-    setChefState("happy");
-    setChefMessage("Let's cook Pav Bhaji!");
-    setShowSparkles(false);
-    setShaking(false);
-    setSillyItem(null);
-    setTimeout(() => {
-      if (recipeSteps[0]) {
-        const distractors = allIngredients.filter(i => i.id !== recipeSteps[0].id);
-        const shuffledDistractors = shuffleArray(distractors).slice(0, 2);
-        const itemsToShow = shuffleArray([recipeSteps[0], ...shuffledDistractors]);
-        setDisplayedIngredients(itemsToShow);
-      }
-    }, 0);
+    setJadooMood("happy");
+    setSpeechText("Let's make Pav Bhaji!");
+    nextStep();
   };
 
   if (isGameComplete) {
@@ -365,9 +289,9 @@ export default function Game() {
       <div className="flex-1 flex flex-col justify-between relative z-10 min-h-0">
         <div className="flex justify-center items-end gap-8 flex-shrink-0">
           <div className="flex flex-col items-center">
-            <ChefJadoo state={chefState} className="scale-[0.5]" />
+            <ChefJadoo state={jadooMood} className="scale-[0.5]" />
             <SpeechBubble className="-mt-14 max-w-md">
-              <div className="text-sm">{chefMessage}</div>
+              <div className="text-sm">{speechText}</div>
             </SpeechBubble>
           </div>
 
@@ -399,9 +323,9 @@ export default function Game() {
               ))}
               
               <MicrophoneButton
-                isListening={gameState === "listening"}
+                isListening={isListening}
                 onClick={handleMicClick}
-                disabled={gameState === "success" || gameState === "mistake"}
+                disabled={isProcessing}
                 className="w-20 h-20 scale-100"
               />
             </div>
@@ -409,7 +333,7 @@ export default function Game() {
             <PhraseDisplay
               hindiPhrase={currentIngredient.phrase}
               englishTranslation={currentIngredient.translation}
-              isActive={gameState === "listening"}
+              isActive={isListening}
               className="px-4 py-2"
             />
           </div>
