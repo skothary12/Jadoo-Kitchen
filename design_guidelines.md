@@ -13,22 +13,23 @@ This is a children's educational game centered around Chef Jadoo, requiring a vi
 
 ## Color Palette
 
-Based on the provided character and color scheme:
+Based on the reference image provided:
 
 **Primary Colors:**
-- Chef Jadoo Purple: 270 65% 55% (main character color)
-- Warm Orange: 25 95% 60% (chef's hat, accents, success states)
-- Sky Blue: 200 80% 65% (backgrounds, secondary elements)
-- Grass Green: 140 60% 50% (correct answer feedback)
+- Chef Jadoo Teal Blue: 190 60% 50% (main character color - blue furry monster)
+- Purple Background: 270 60% 50% (main game background with scattered food items)
+- Counter Yellow: 45 95% 70% (cooking surface/counter area)
+- Pot Purple: 270 70% 45% (cooking pot color)
 
 **Accent Colors:**
-- Bubblegum Pink: 340 80% 70% (magical pot sparkles)
-- Sunshine Yellow: 50 100% 65% (celebration effects)
-- Warning Red: 0 75% 60% (used sparingly for silly mistakes)
+- Warm Orange: 25 95% 60% (orange circles, Chef's nose, decorative elements)
+- Success Green: 120 80% 50% (START button, success feedback)
+- Bubblegum Pink: 340 80% 70% (donut decorations, sparkles)
 
-**Backgrounds:**
-- Light Cream: 40 30% 95% (main game background)
-- Soft Purple Tint: 270 20% 90% (UI panels)
+**UI Elements:**
+- Speech Bubble: White background with purple text (270 60% 25%)
+- Ingredient Cards: Light yellow/cream backgrounds
+- Text: Purple for main text (270 60% 25%), white for light backgrounds
 
 ## Typography
 
