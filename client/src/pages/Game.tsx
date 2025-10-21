@@ -162,22 +162,13 @@ export default function Game() {
     const target = recipeSteps[recipeStepIndex];
     const otherIngredients = allIngredients.filter((ing) => ing.id !== target.id);
     
-    // 50% chance to include a silly ingredient, 50% chance to use only real ingredients
-    const useSillyItem = Math.random() > 0.5;
+    // Always include 1 silly item and 1 real ingredient as distractors
+    const shuffledOthers = shuffle(otherIngredients);
+    const shuffledSilly = shuffle(sillyIngredients);
+    const realDistractor = shuffledOthers[0];
+    const sillyDistractor = shuffledSilly[0];
     
-    if (useSillyItem) {
-      // Include 1 silly item and 1 real ingredient as distractors
-      const shuffledOthers = shuffle(otherIngredients);
-      const shuffledSilly = shuffle(sillyIngredients);
-      const realDistractor = shuffledOthers[0];
-      const sillyDistractor = shuffledSilly[0];
-      return shuffle([target, realDistractor, sillyDistractor]);
-    } else {
-      // Use 2 real ingredients as distractors
-      const shuffledOthers = shuffle(otherIngredients);
-      const distractors = shuffledOthers.slice(0, 2);
-      return shuffle([target, ...distractors]);
-    }
+    return shuffle([target, realDistractor, sillyDistractor]);
   }, [recipeStepIndex]);
 
   const nextStep = useCallback(() => {
