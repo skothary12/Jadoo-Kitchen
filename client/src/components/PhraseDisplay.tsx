@@ -23,8 +23,8 @@ export default function PhraseDisplay({
       data-testid="phrase-display"
     >
       <div className="text-center">
-        <div className="text-chart-2 font-bold text-4xl mb-2">{hindiPhrase}</div>
-        <div className="text-muted-foreground text-lg">({englishTranslation})</div>
+        <div className="text-chart-2 font-bold text-2xl mb-1">{hindiPhrase}</div>
+        <div className="text-muted-foreground text-sm">({englishTranslation})</div>
       </div>
     </div>
   );

@@ -24,15 +24,15 @@ export default function IngredientCard({
       )}
       data-testid={`ingredient-${englishName.toLowerCase()}`}
     >
-      <div className="flex flex-col items-center gap-3">
-        <div className="text-7xl">{emoji}</div>
+      <div className="flex flex-col items-center gap-2">
+        <div className="text-5xl">{emoji}</div>
         <div className="text-center">
-          <div className="font-semibold text-lg text-card-foreground">{englishName}</div>
-          <div className="text-sm text-muted-foreground font-medium">({hindiName})</div>
+          <div className="font-semibold text-base text-card-foreground">{englishName}</div>
+          <div className="text-xs text-muted-foreground font-medium">({hindiName})</div>
         </div>
       </div>
       {isCompleted && (
-        <div className="absolute top-2 right-2 w-8 h-8 bg-chart-3 rounded-full flex items-center justify-center text-white font-bold">
+        <div className="absolute top-2 right-2 w-6 h-6 bg-chart-3 rounded-full flex items-center justify-center text-white font-bold text-xs">
           ✓
         </div>
       )}

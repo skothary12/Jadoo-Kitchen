@@ -351,45 +351,44 @@ export default function Game() {
   }
 
   return (
-    <div className="h-screen bg-background flex gap-4 p-4 relative overflow-hidden">
+    <div className="h-screen bg-background flex gap-3 p-3 relative overflow-hidden">
       <BackgroundDecor />
       
-      <div className="w-72 flex-shrink-0 relative z-10">
+      <div className="w-64 flex-shrink-0 relative z-10">
         <RecipeCard steps={recipeSteps} currentIndex={recipeStepIndex} />
       </div>
 
       <div className="flex-1 flex flex-col relative z-10 min-h-0">
-        <div className="flex-1 flex flex-col justify-between min-h-0">
-          <div className="flex flex-col items-center pt-4">
-            <ChefJadoo state={chefState} className="scale-75" />
-            <SpeechBubble className="mt-4 max-w-2xl">
-              <div className="text-xl">{chefMessage}</div>
-            </SpeechBubble>
-          </div>
-
-          <div className="relative flex justify-center items-center -my-4">
-            <CookingPot isSuccess={showSparkles} isShaking={shaking} className="scale-75" />
-            {sillyItem && (
-              <SillyItem
-                emoji={sillyItem.emoji}
-                name={sillyItem.name}
-                isEntering={sillyEntering}
-                isExiting={sillyExiting}
-                className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-              />
-            )}
-          </div>
+        <div className="flex flex-col items-center flex-shrink-0">
+          <ChefJadoo state={chefState} className="scale-[0.5]" />
+          <SpeechBubble className="-mt-14 max-w-md">
+            <div className="text-sm">{chefMessage}</div>
+          </SpeechBubble>
         </div>
 
-        <div className="bg-[hsl(45,95%,70%)] rounded-t-3xl p-6 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex-shrink-0">
-          <div className="flex flex-col items-center gap-4">
-            <div className="flex gap-6 justify-center">
+        <div className="relative flex justify-center items-center flex-shrink-0 h-36 mb-2" data-testid="pot-container">
+          <CookingPot isSuccess={showSparkles} isShaking={shaking} className="scale-[0.5]" />
+          {sillyItem && (
+            <SillyItem
+              emoji={sillyItem.emoji}
+              name={sillyItem.name}
+              isEntering={sillyEntering}
+              isExiting={sillyExiting}
+              className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            />
+          )}
+        </div>
+
+        <div className="bg-[hsl(45,95%,70%)] rounded-t-3xl p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex-shrink-0" data-testid="yellow-counter">
+          <div className="flex flex-col items-center gap-2">
+            <div className="flex gap-2 justify-center">
               {displayedIngredients.map((ingredient) => (
                 <IngredientCard
                   key={ingredient.id}
                   emoji={ingredient.emoji}
                   englishName={ingredient.englishName}
                   hindiName={ingredient.hindiName}
+                  className="p-2 scale-[0.7]"
                 />
               ))}
             </div>
@@ -398,12 +397,14 @@ export default function Game() {
               hindiPhrase={currentIngredient.phrase}
               englishTranslation={currentIngredient.translation}
               isActive={gameState === "listening"}
+              className="px-3 py-2"
             />
 
             <MicrophoneButton
               isListening={gameState === "listening"}
               onClick={handleMicClick}
               disabled={gameState === "success" || gameState === "mistake"}
+              className="w-16 h-16 scale-100"
             />
           </div>
         </div>
