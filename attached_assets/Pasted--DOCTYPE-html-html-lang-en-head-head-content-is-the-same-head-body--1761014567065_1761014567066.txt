@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ... head content is the same ... -->
+</head>
+<body>
+    <!-- NEW: SVG Symbol Library (hidden from view) -->
+    <svg style="display: none;">
+        <symbol id="svg-aloo" viewBox="0 0 100 100">
+            <path fill="#a67c52" d="M84.3,66.5C94.9,53.2,93.8,32.3,81.3,21.1c-12.5-11.2-32.3-10.4-45.2,1.5C22.1,35.7,22.3,57,35.1,69.5 C47.9,82,68.4,85.2,81.3,75.1C82.3,72.9,83.4,70,84.3,66.5z"/>
+            <circle fill="#8e6841" cx="45" cy="40" r="3"/><circle fill="#8e6841" cx="65" cy="60" r="4"/><circle fill="#8e6841" cx="70" cy="35" r="2.5"/>
+        </symbol>
+        <symbol id="svg-tamatar" viewBox="0 0 100 100">
+            <path fill="#4caf50" d="M50 25l5-15h-10l5 15z m15 5l15-5-5 15-15 5z m-30 0l-15-5 5 15 15 5z"/>
+            <circle fill="#ff6347" cx="50" cy="60" r="35"/>
+        </symbol>
+        <symbol id="svg-pyaaz" viewBox="0 0 100 100">
+            <path fill="#c789d8" d="M50,95C25,95,20,70,20,55s5-40,30-40s30,25,30,40S75,95,50,95z"/>
+            <path fill="#a66bb5" d="M50,15c-5,0-8,5-5,10c5,8,10,8,10,0C58,20,55,15,50,15z"/>
+        </symbol>
+        <symbol id="svg-matar" viewBox="0 0 100 100">
+            <circle fill="#8bc34a" cx="25" cy="50" r="12"/><circle fill="#8bc34a" cx="50" cy="50" r="12"/><circle fill="#8bc34a" cx="75" cy="50" r="12"/>
+        </symbol>
+        <symbol id="svg-makkhan" viewBox="0 0 100 100">
+            <rect fill="#fffbe2" x="15" y="40" width="70" height="30" rx="5"/>
+        </symbol>
+        <symbol id="svg-masala" viewBox="0 0 100 100">
+            <path fill="#c0392b" d="M50,15c15,15,15,40,0,55c-15-15-15-40,0-55z"/>
+            <path fill="#27ae60" d="M50,15c0,0,10-5,10,5c0,5-10,5-10,5z"/>
+        </symbol>
+        <symbol id="svg-gobi" viewBox="0 0 100 100">
+            <circle fill="#f5f5f5" cx="50" cy="50" r="15"/><circle fill="#f5f5f5" cx="35" cy="65" r="10"/><circle fill="#f5f5f5" cx="65" cy="65" r="10"/>
+            <path fill="#bdc3c7" d="M30,75 H70 L50 90z"/>
+        </symbol>
+        <symbol id="svg-aankh" viewBox="0 0 100 100">
+            <circle fill="#fff" cx="50" cy="50" r="30"/>
+            <circle fill="#3498db" cx="50" cy="50" r="15"/>
+            <circle fill="#000" cx="50" cy="50" r="7"/>
+        </symbol>
+        <symbol id="svg-keeda" viewBox="0 0 100 100">
+            <path fill="#9b59b6" d="M20,60 C30,40,50,40,60,60 S70,80,80,60"/>
+            <circle fill="#000" cx="22" cy="58" r="3"/>
+        </symbol>
+        <symbol id="svg-mendhak" viewBox="0 0 100 100">
+            <path fill="#2ecc71" d="M50,90 C20,90,10,60,25,40 C40,20,60,20,75,40 C90,60,80,90,50,90z"/>
+            <circle fill="#fff" cx="40" cy="45" r="10"/><circle fill="#fff" cx="60" cy="45" r="10"/>
+            <circle fill="#000" cx="40" cy="45" r="5"/><circle fill="#000" cx="60" cy="45" r="5"/>
+        </symbol>
+        <symbol id="svg-joota" viewBox="0 0 100 100">
+            <path fill="#e74c3c" d="M95,75 C95,85,85,85,80,85 H20 C10,85,5,75,15,70 L40,50 C45,45,60,45,70,55 L95,75z"/>
+            <path fill="#fff" d="M80,85 H20 C15,85,15,80,20,80 H80 C85,80,85,85,80,85z"/>
+        </symbol>
+        <symbol id="svg-topi" viewBox="0 0 100 100">
+            <path fill="#3498db" d="M20,60 H80 V80 H20z"/>
+            <path fill="#2980b9" d="M50,20 C20,20,20,60,50,60 C80,60,80,20,50,20z"/>
+        </symbol>
+    </svg>
+
+    <div class="game-container">
+        <!-- The rest of your HTML structure is identical to the previous step -->
+        <!-- recipe-area, kitchen-scene, Jadoo SVG, pot SVG, interaction-area, modals, etc. -->
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

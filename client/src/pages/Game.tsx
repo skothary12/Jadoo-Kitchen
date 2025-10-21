@@ -8,12 +8,13 @@ import PhraseDisplay from "@/components/PhraseDisplay";
 import RecipeCard from "@/components/RecipeCard";
 import SillyItem from "@/components/SillyItem";
 import BackgroundDecor from "@/components/BackgroundDecor";
+import SvgLibrary from "@/components/SvgLibrary";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 
 interface Ingredient {
   id: string;
-  emoji: string;
+  svgId: string;
   englishName: string;
   hindiName: string;
   phrase: string;
@@ -23,7 +24,7 @@ interface Ingredient {
 const allIngredients: Ingredient[] = [
   {
     id: "aloo",
-    emoji: "🥔",
+    svgId: "svg-aloo",
     englishName: "Potato",
     hindiName: "aloo",
     phrase: "Mujhe aloo chahiye",
@@ -31,7 +32,7 @@ const allIngredients: Ingredient[] = [
   },
   {
     id: "tamatar",
-    emoji: "🍅",
+    svgId: "svg-tamatar",
     englishName: "Tomato",
     hindiName: "tamatar",
     phrase: "Mujhe tamatar chahiye",
@@ -39,7 +40,7 @@ const allIngredients: Ingredient[] = [
   },
   {
     id: "pyaaz",
-    emoji: "🧅",
+    svgId: "svg-pyaaz",
     englishName: "Onion",
     hindiName: "pyaaz",
     phrase: "Mujhe pyaaz chahiye",
@@ -47,7 +48,7 @@ const allIngredients: Ingredient[] = [
   },
   {
     id: "matar",
-    emoji: "🟢",
+    svgId: "svg-matar",
     englishName: "Peas",
     hindiName: "matar",
     phrase: "Mujhe matar chahiye",
@@ -55,7 +56,7 @@ const allIngredients: Ingredient[] = [
   },
   {
     id: "makkhan",
-    emoji: "🧈",
+    svgId: "svg-makkhan",
     englishName: "Butter",
     hindiName: "makkhan",
     phrase: "Mujhe makkhan chahiye",
@@ -63,7 +64,7 @@ const allIngredients: Ingredient[] = [
   },
   {
     id: "masala",
-    emoji: "🌶️",
+    svgId: "svg-masala",
     englishName: "Spices",
     hindiName: "masala",
     phrase: "Mujhe masala chahiye",
@@ -71,7 +72,7 @@ const allIngredients: Ingredient[] = [
   },
   {
     id: "pav",
-    emoji: "🍞",
+    svgId: "svg-topi",
     englishName: "Bread",
     hindiName: "pav",
     phrase: "Mujhe pav chahiye",
@@ -79,7 +80,7 @@ const allIngredients: Ingredient[] = [
   },
   {
     id: "gobi",
-    emoji: "🥦",
+    svgId: "svg-gobi",
     englishName: "Cauliflower",
     hindiName: "gobi",
     phrase: "Mujhe gobi chahiye",
@@ -110,11 +111,11 @@ const recipeSteps: Ingredient[] = [
 ];
 
 const wackyItems = [
-  { emoji: "👁️", name: "eyeball" },
-  { emoji: "🐛", name: "worm" },
-  { emoji: "🐸", name: "frog" },
-  { emoji: "👟", name: "shoe" },
-  { emoji: "🧢", name: "hat" },
+  { svgId: "svg-aankh", name: "eyeball" },
+  { svgId: "svg-keeda", name: "worm" },
+  { svgId: "svg-mendhak", name: "frog" },
+  { svgId: "svg-joota", name: "shoe" },
+  { svgId: "svg-topi", name: "hat" },
 ];
 
 type GameState = "ready" | "listening" | "success" | "mistake";
@@ -135,7 +136,7 @@ export default function Game() {
   const [chefMessage, setChefMessage] = useState("Let's cook Pav Bhaji!");
   const [showSparkles, setShowSparkles] = useState(false);
   const [shaking, setShaking] = useState(false);
-  const [sillyItem, setSillyItem] = useState<{ emoji: string; name: string } | null>(null);
+  const [sillyItem, setSillyItem] = useState<{ svgId: string; name: string } | null>(null);
   const [sillyEntering, setSillyEntering] = useState(false);
   const [sillyExiting, setSillyExiting] = useState(false);
   const [displayedIngredients, setDisplayedIngredients] = useState<Ingredient[]>([]);
@@ -352,6 +353,7 @@ export default function Game() {
 
   return (
     <div className="h-screen bg-background flex gap-3 p-3 relative overflow-hidden">
+      <SvgLibrary />
       <BackgroundDecor />
       
       <div className="w-64 flex-shrink-0 relative z-10">
@@ -370,7 +372,7 @@ export default function Game() {
           <CookingPot isSuccess={showSparkles} isShaking={shaking} className="scale-[0.5]" />
           {sillyItem && (
             <SillyItem
-              emoji={sillyItem.emoji}
+              svgId={sillyItem.svgId}
               name={sillyItem.name}
               isEntering={sillyEntering}
               isExiting={sillyExiting}
@@ -385,7 +387,7 @@ export default function Game() {
               {displayedIngredients.map((ingredient) => (
                 <IngredientCard
                   key={ingredient.id}
-                  emoji={ingredient.emoji}
+                  svgId={ingredient.svgId}
                   englishName={ingredient.englishName}
                   hindiName={ingredient.hindiName}
                   className="p-2 scale-[0.7]"

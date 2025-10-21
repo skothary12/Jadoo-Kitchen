@@ -1,7 +1,8 @@
 import { cn } from "@/lib/utils";
+import SvgIcon from "./SvgIcon";
 
 interface IngredientCardProps {
-  emoji: string;
+  svgId: string;
   englishName: string;
   hindiName: string;
   isCompleted?: boolean;
@@ -9,7 +10,7 @@ interface IngredientCardProps {
 }
 
 export default function IngredientCard({
-  emoji,
+  svgId,
   englishName,
   hindiName,
   isCompleted = false,
@@ -25,7 +26,7 @@ export default function IngredientCard({
       data-testid={`ingredient-${englishName.toLowerCase()}`}
     >
       <div className="flex flex-col items-center gap-2">
-        <div className="text-5xl">{emoji}</div>
+        <SvgIcon id={svgId} className="w-20 h-20" />
         <div className="text-center">
           <div className="font-semibold text-base text-card-foreground">{englishName}</div>
           <div className="text-xs text-muted-foreground font-medium">({hindiName})</div>

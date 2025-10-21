@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import SvgIcon from "./SvgIcon";
 
 type ChefJadooState = "happy" | "confused" | "celebrating";
 
@@ -11,11 +12,11 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
   const getExpression = () => {
     switch (state) {
       case "confused":
-        return { eyes: "😵", mouth: "😮", animation: "" };
+        return { eyes: "confused", mouth: "confused", animation: "" };
       case "celebrating":
-        return { eyes: "🤩", mouth: "😄", animation: "animate-celebrate" };
+        return { eyes: "happy", mouth: "celebrating", animation: "animate-celebrate" };
       default:
-        return { eyes: "👀", mouth: "😊", animation: "animate-bounce-gentle" };
+        return { eyes: "happy", mouth: "happy", animation: "animate-bounce-gentle" };
     }
   };
 
@@ -37,9 +38,16 @@ export default function ChefJadoo({ state = "happy", className }: ChefJadooProps
           </div>
           
           <div className="relative z-10 flex flex-col items-center gap-4">
-            <div className="text-6xl">{expression.eyes}</div>
+            <div className="w-24 h-12 flex gap-4 justify-center">
+              <div className="w-10 h-10 rounded-full bg-white border-2 border-[hsl(190,60%,30%)] flex items-center justify-center">
+                <div className="w-4 h-4 rounded-full bg-[hsl(190,60%,20%)]"></div>
+              </div>
+              <div className="w-10 h-10 rounded-full bg-white border-2 border-[hsl(190,60%,30%)] flex items-center justify-center">
+                <div className="w-4 h-4 rounded-full bg-[hsl(190,60%,20%)]"></div>
+              </div>
+            </div>
             <div className="w-12 h-12 bg-[hsl(25,95%,60%)] rounded-full"></div>
-            <div className="text-5xl">{expression.mouth}</div>
+            <div className={cn("w-16 h-6 rounded-full", expression.mouth === "celebrating" ? "bg-[hsl(25,95%,60%)]" : "bg-[hsl(190,60%,35%)]")}></div>
           </div>
         </div>
       </div>

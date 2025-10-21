@@ -1,7 +1,8 @@
 import { cn } from "@/lib/utils";
+import SvgIcon from "./SvgIcon";
 
 interface SillyItemProps {
-  emoji: string;
+  svgId: string;
   name: string;
   isEntering?: boolean;
   isExiting?: boolean;
@@ -9,7 +10,7 @@ interface SillyItemProps {
 }
 
 export default function SillyItem({
-  emoji,
+  svgId,
   name,
   isEntering = false,
   isExiting = false,
@@ -18,7 +19,7 @@ export default function SillyItem({
   return (
     <div
       className={cn(
-        "absolute text-8xl pointer-events-none",
+        "absolute pointer-events-none",
         isEntering && "animate-silly-entrance",
         isExiting && "animate-silly-exit",
         className
@@ -29,7 +30,7 @@ export default function SillyItem({
       } as React.CSSProperties}
       data-testid={`silly-item-${name.toLowerCase()}`}
     >
-      {emoji}
+      <SvgIcon id={svgId} className="w-36 h-36 drop-shadow-lg" />
     </div>
   );
 }

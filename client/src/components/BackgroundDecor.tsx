@@ -1,16 +1,18 @@
+import SvgIcon from "./SvgIcon";
+
 const decorativeItems = [
-  { emoji: "🥕", top: "10%", left: "5%", size: "text-5xl", delay: "0s" },
-  { emoji: "🍍", top: "15%", left: "85%", size: "text-6xl", delay: "1s" },
-  { emoji: "🍩", top: "25%", right: "10%", size: "text-5xl", delay: "0.5s" },
-  { emoji: "🐟", top: "35%", left: "8%", size: "text-4xl", delay: "1.5s" },
-  { emoji: "🍊", top: "45%", right: "7%", size: "text-5xl", delay: "2s" },
-  { emoji: "🥬", top: "55%", left: "12%", size: "text-4xl", delay: "1.2s" },
-  { emoji: "🍊", top: "65%", right: "15%", size: "text-6xl", delay: "0.8s" },
-  { emoji: "🥕", top: "75%", left: "10%", size: "text-5xl", delay: "1.8s" },
-  { emoji: "🍊", top: "20%", left: "20%", size: "text-3xl", delay: "0.3s" },
-  { emoji: "🍊", top: "40%", left: "15%", size: "text-4xl", delay: "1.1s" },
-  { emoji: "🍊", top: "60%", right: "20%", size: "text-3xl", delay: "1.6s" },
-  { emoji: "🥕", top: "30%", right: "25%", size: "text-4xl", delay: "0.7s" },
+  { svgId: "svg-carrot", top: "10%", left: "5%", size: "w-16 h-16", delay: "0s" },
+  { svgId: "svg-pineapple", top: "15%", left: "85%", size: "w-20 h-20", delay: "1s" },
+  { svgId: "svg-orange", top: "25%", right: "10%", size: "w-16 h-16", delay: "0.5s" },
+  { svgId: "svg-fish", top: "35%", left: "8%", size: "w-14 h-14", delay: "1.5s" },
+  { svgId: "svg-orange", top: "45%", right: "7%", size: "w-16 h-16", delay: "2s" },
+  { svgId: "svg-greens", top: "55%", left: "12%", size: "w-14 h-14", delay: "1.2s" },
+  { svgId: "svg-orange", top: "65%", right: "15%", size: "w-20 h-20", delay: "0.8s" },
+  { svgId: "svg-carrot", top: "75%", left: "10%", size: "w-16 h-16", delay: "1.8s" },
+  { svgId: "svg-orange", top: "20%", left: "20%", size: "w-12 h-12", delay: "0.3s" },
+  { svgId: "svg-orange", top: "40%", left: "15%", size: "w-14 h-14", delay: "1.1s" },
+  { svgId: "svg-orange", top: "60%", right: "20%", size: "w-12 h-12", delay: "1.6s" },
+  { svgId: "svg-carrot", top: "30%", right: "25%", size: "w-14 h-14", delay: "0.7s" },
 ];
 
 export default function BackgroundDecor() {
@@ -19,7 +21,7 @@ export default function BackgroundDecor() {
       {decorativeItems.map((item, index) => (
         <div
           key={index}
-          className={`absolute ${item.size} animate-float opacity-70`}
+          className={`absolute animate-float opacity-70`}
           style={{
             top: item.top,
             left: item.left,
@@ -27,7 +29,7 @@ export default function BackgroundDecor() {
             animationDelay: item.delay,
           }}
         >
-          {item.emoji}
+          <SvgIcon id={item.svgId} className={item.size} />
         </div>
       ))}
     </div>

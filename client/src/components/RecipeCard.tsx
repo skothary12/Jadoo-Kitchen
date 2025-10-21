@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
+import SvgIcon from "./SvgIcon";
 
 interface RecipeStep {
   id: string;
-  emoji: string;
+  svgId: string;
   englishName: string;
   hindiName: string;
 }
@@ -40,7 +41,7 @@ export default function RecipeCard({ steps, currentIndex, className }: RecipeCar
             data-testid={`recipe-step-${index}`}
           >
             <div className="flex items-center gap-3">
-              <span className="text-2xl">{step.emoji}</span>
+              <SvgIcon id={step.svgId} className="w-8 h-8" />
               <span>
                 {index + 1}. {step.englishName}{" "}
                 <span className="text-sm">({step.hindiName})</span>
