@@ -154,9 +154,15 @@ export default function Game() {
   const [isGameComplete, setIsGameComplete] = useState(false);
 
   const recognitionRef = useRef<any>(null);
+  const recipeStepIndexRef = useRef(0);
   const { toast } = useToast();
 
   const currentIngredient = recipeSteps[recipeStepIndex] || recipeSteps[0];
+  
+  // Keep ref in sync with state
+  useEffect(() => {
+    recipeStepIndexRef.current = recipeStepIndex;
+  }, [recipeStepIndex]);
 
   const generateIngredientOptions = useCallback(() => {
     const target = recipeSteps[recipeStepIndex];
@@ -227,8 +233,10 @@ export default function Game() {
       const transcript = event.results[0][0].transcript.trim();
       console.log("Speech transcript:", transcript);
 
-      const target = recipeSteps[recipeStepIndex];
-      console.log("Looking for:", target.hindiName, "Keywords:", target.keywords);
+      // Use ref to get the current step index (not stale from closure)
+      const currentStepIndex = recipeStepIndexRef.current;
+      const target = recipeSteps[currentStepIndex];
+      console.log("Looking for:", target.hindiName, "at index", currentStepIndex, "Keywords:", target.keywords);
       
       // Check if transcript contains any of the target's keywords (Devanagari or romanized)
       const matchedKeyword = target.keywords.find((keyword) => 
@@ -251,7 +259,7 @@ export default function Game() {
         handleIncorrectAnswer(spokenSilly);
       }
     },
-    [recipeStepIndex]
+    []
   );
 
   useEffect(() => {
