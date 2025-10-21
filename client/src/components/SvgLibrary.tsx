@@ -25,7 +25,8 @@ export default function SvgLibrary() {
       </symbol>
       
       <symbol id="svg-makkhan" viewBox="0 0 100 100">
-        <rect fill="#fffbe2" x="15" y="40" width="70" height="30" rx="5"/>
+        <rect fill="#ffd700" x="15" y="40" width="70" height="30" rx="5"/>
+        <rect fill="#ffeb3b" x="18" y="43" width="64" height="24" rx="4" opacity="0.6"/>
       </symbol>
       
       <symbol id="svg-masala" viewBox="0 0 100 100">
