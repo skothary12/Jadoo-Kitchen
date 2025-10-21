@@ -91,12 +91,50 @@ const recipeSteps = [
   allIngredients[5], // makkhan
 ];
 
-const sillyIngredients = [
-  { id: "aankh", svgId: "svg-aankh", name: "Eyeball" },
-  { id: "keeda", svgId: "svg-keeda", name: "Worm" },
-  { id: "mendhak", svgId: "svg-mendhak", name: "Frog" },
-  { id: "joota", svgId: "svg-joota", name: "Shoe" },
-  { id: "topi", svgId: "svg-topi", name: "Hat" },
+interface SillyIngredient {
+  id: string;
+  svgId: string;
+  englishName: string;
+  hindiName: string;
+  keywords: string[];
+}
+
+const sillyIngredients: SillyIngredient[] = [
+  { 
+    id: "aankh", 
+    svgId: "svg-aankh", 
+    englishName: "Eyeball",
+    hindiName: "aankh",
+    keywords: ["aankh", "आंख", "ankh", "eye", "eyeball"]
+  },
+  { 
+    id: "keeda", 
+    svgId: "svg-keeda", 
+    englishName: "Worm",
+    hindiName: "keeda",
+    keywords: ["keeda", "कीड़ा", "kida", "worm", "insect"]
+  },
+  { 
+    id: "mendhak", 
+    svgId: "svg-mendhak", 
+    englishName: "Frog",
+    hindiName: "mendhak",
+    keywords: ["mendhak", "मेंढक", "medhak", "frog"]
+  },
+  { 
+    id: "joota", 
+    svgId: "svg-joota", 
+    englishName: "Shoe",
+    hindiName: "joota",
+    keywords: ["joota", "जूता", "juta", "shoe"]
+  },
+  { 
+    id: "topi", 
+    svgId: "svg-topi", 
+    englishName: "Hat",
+    hindiName: "topi",
+    keywords: ["topi", "टोपी", "hat", "cap"]
+  },
 ];
 
 const shuffle = <T,>(array: T[]): T[] => [...array].sort(() => Math.random() - 0.5);
@@ -112,7 +150,7 @@ export default function Game() {
   const [sillyItem, setSillyItem] = useState<{ svgId: string; name: string } | null>(null);
   const [sillyEntering, setSillyEntering] = useState(false);
   const [sillyExiting, setSillyExiting] = useState(false);
-  const [displayedIngredients, setDisplayedIngredients] = useState<Ingredient[]>([]);
+  const [displayedIngredients, setDisplayedIngredients] = useState<any[]>([]);
   const [isGameComplete, setIsGameComplete] = useState(false);
 
   const recognitionRef = useRef<any>(null);
@@ -123,9 +161,23 @@ export default function Game() {
   const generateIngredientOptions = useCallback(() => {
     const target = recipeSteps[recipeStepIndex];
     const otherIngredients = allIngredients.filter((ing) => ing.id !== target.id);
-    const shuffledOthers = shuffle(otherIngredients);
-    const distractors = shuffledOthers.slice(0, 2);
-    return shuffle([target, ...distractors]);
+    
+    // 50% chance to include a silly ingredient, 50% chance to use only real ingredients
+    const useSillyItem = Math.random() > 0.5;
+    
+    if (useSillyItem) {
+      // Include 1 silly item and 1 real ingredient as distractors
+      const shuffledOthers = shuffle(otherIngredients);
+      const shuffledSilly = shuffle(sillyIngredients);
+      const realDistractor = shuffledOthers[0];
+      const sillyDistractor = shuffledSilly[0];
+      return shuffle([target, realDistractor, sillyDistractor]);
+    } else {
+      // Use 2 real ingredients as distractors
+      const shuffledOthers = shuffle(otherIngredients);
+      const distractors = shuffledOthers.slice(0, 2);
+      return shuffle([target, ...distractors]);
+    }
   }, [recipeStepIndex]);
 
   const nextStep = useCallback(() => {
@@ -160,7 +212,7 @@ export default function Game() {
     setShaking(true);
 
     const randomSilly = shuffle(sillyIngredients)[0];
-    setSillyItem(randomSilly);
+    setSillyItem({ svgId: randomSilly.svgId, name: randomSilly.englishName });
     setSillyEntering(true);
 
     setTimeout(() => {
@@ -195,7 +247,14 @@ export default function Game() {
       if (isCorrect) {
         handleCorrectAnswer();
       } else {
-        handleIncorrectAnswer();
+        // Check if they said a silly ingredient
+        const spokenSilly = sillyIngredients.find(silly =>
+          silly.keywords.some(keyword =>
+            transcript.toLowerCase().includes(keyword.toLowerCase()) || 
+            transcript.includes(keyword)
+          )
+        );
+        handleIncorrectAnswer(spokenSilly);
       }
     },
     [recipeStepIndex]
