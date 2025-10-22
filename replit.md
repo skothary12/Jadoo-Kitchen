@@ -31,14 +31,14 @@ Preferred communication style: Simple, everyday language.
 **Routing**: Wouter for lightweight client-side routing.
 
 **Game Components**: Custom-built interactive components including:
-- **ChefJadoo**: Warm, furry teal monster character with textured SVG design featuring:
-  - Layered radial gradients for depth and lighting (bodyGradient, furHighlight, darkShading)
-  - SVG filter for fur texture using feTurbulence noise
-  - Separate animated body parts (head, body, left arm, right arm, feet with toes)
-  - Blinking eyes with natural timing (every 3-5 seconds)
-  - Idle breathing animation
-  - Arm rotation animations for reaching (25°) and tossing (45°) ingredients
-  - Multiple mood states (happy, confused, celebrating) affecting facial expressions
+- **ChefJadoo**: Friendly, furry teal monster character with fully articulated anatomy:
+  - **Anatomy**: Proper monster proportions with large round head, stocky torso, articulated arms (upper arm, forearm, hands/paws), and legs (thighs, calves, feet with toes)
+  - **Chef's Hat**: Positioned correctly on TOP of head (not covering eyes) with puffy white top
+  - **Monster Horns**: Small orange horns poking out from either side of the hat
+  - **Facial Features**: Large expressive eyes, animated eyebrows, pink nose, friendly mouth, tongue (when happy), cheek freckles/spots
+  - **Fur Texture**: Layered radial gradients (tealFur, darkTeal, furHighlight) with SVG feTurbulence noise filter
+  - **Animations**: Idle breathing, natural blinking (every 3-5 seconds), arm rotations for reaching (-30°) and tossing (-60°), eyebrow rotations when confused
+  - **Mood States**: Happy, confused, celebrating - affecting facial expressions and body language
 - **CookingPot**: Vigorous animated cauldron with:
   - Radial gradients for depth and realistic shading
   - Animated steam wisps rising continuously
