@@ -33,30 +33,32 @@ export default function ChefJadoo({ state = "happy", animationState = "idle", cl
     : "animate-idle-breathe";
 
   const mouthPath = state === "happy" || state === "celebrating"
-    ? "M180,225 Q200,245 220,225"
+    ? "M170,240 Q200,260 230,240"
     : state === "confused"
-    ? "M180,230 Q200,225 220,230"
-    : "M180,225 Q200,235 220,225";
+    ? "M170,245 Q200,240 230,245"
+    : "M170,240 Q200,250 230,240";
 
-  const eyebrowOpacity = state === "confused" ? 1 : 0.7;
-  const armRotateRight = animationState === "reaching" ? 25 : animationState === "tossing" ? 45 : 0;
-  const armRotateLeft = animationState === "tossing" ? -10 : 0;
+  const eyebrowRotateLeft = state === "confused" ? -10 : 0;
+  const eyebrowRotateRight = state === "confused" ? 10 : 0;
+  
+  const rightArmRotate = animationState === "reaching" ? -30 : animationState === "tossing" ? -60 : 0;
+  const leftArmRotate = animationState === "tossing" ? 15 : 0;
 
   return (
     <div className={cn("relative flex flex-col items-center transition-all duration-300", className)} data-testid="chef-jadoo">
-      <svg id="chef-jadoo" className={cn(animationClass, "w-96 h-96 drop-shadow-2xl")} viewBox="0 0 400 450">
+      <svg id="chef-jadoo" className={cn(animationClass, "w-96 h-96 drop-shadow-2xl")} viewBox="0 0 400 500">
         <defs>
           {/* Furry texture filter */}
           <filter id="furTexture" x="-50%" y="-50%" width="200%" height="200%">
-            <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="4" seed="2" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+            <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" seed="5" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
           </filter>
           
           {/* Soft shadow */}
           <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="8" />
-            <feOffset dx="0" dy="8" result="offsetblur" />
-            <feFlood floodColor="#000" floodOpacity="0.35"/>
+            <feGaussianBlur in="SourceAlpha" stdDeviation="6" />
+            <feOffset dx="0" dy="4" result="offsetblur" />
+            <feFlood floodColor="#000" floodOpacity="0.3"/>
             <feComposite in2="offsetblur" operator="in"/>
             <feMerge>
               <feMergeNode />
@@ -64,187 +66,249 @@ export default function ChefJadoo({ state = "happy", animationState = "idle", cl
             </feMerge>
           </filter>
           
-          {/* Body gradient with lighting */}
-          <radialGradient id="bodyGradient" cx="35%" cy="30%">
-            <stop offset="0%" stopColor="#33ccff" />
-            <stop offset="40%" stopColor="#00aadd" />
-            <stop offset="70%" stopColor="#008dc9" />
-            <stop offset="100%" stopColor="#006b99" />
+          {/* Teal fur gradient */}
+          <radialGradient id="tealFur" cx="40%" cy="30%">
+            <stop offset="0%" stopColor="#66ddff" />
+            <stop offset="50%" stopColor="#00bfdd" />
+            <stop offset="100%" stopColor="#0099bb" />
           </radialGradient>
           
-          {/* Fur highlight gradient */}
-          <radialGradient id="furHighlight" cx="30%" cy="25%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.6"/>
-            <stop offset="40%" stopColor="#ffffff" stopOpacity="0.2"/>
+          {/* Darker teal for shading */}
+          <radialGradient id="darkTeal" cx="50%" cy="50%">
+            <stop offset="0%" stopColor="#00aacc" stopOpacity="0.3"/>
+            <stop offset="100%" stopColor="#006688" stopOpacity="0.8"/>
+          </radialGradient>
+          
+          {/* Highlight gradient */}
+          <radialGradient id="furHighlight" cx="30%" cy="20%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.7"/>
+            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.2"/>
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0"/>
-          </radialGradient>
-          
-          {/* Darker shading */}
-          <radialGradient id="darkShading" cx="50%" cy="50%">
-            <stop offset="0%" stopColor="#0072a1" stopOpacity="0"/>
-            <stop offset="70%" stopColor="#0072a1" stopOpacity="0.4"/>
-            <stop offset="100%" stopColor="#005580" stopOpacity="0.7"/>
           </radialGradient>
         </defs>
         
         <g filter="url(#softShadow)">
-          {/* Round head with fur texture */}
+          
+          {/* LEGS - positioned at bottom */}
+          
+          {/* Left Leg */}
+          <g id="left-leg">
+            {/* Upper leg (thigh) */}
+            <ellipse cx="160" cy="380" rx="28" ry="50" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="160" cy="380" rx="28" ry="50" fill="url(#furHighlight)" opacity="0.5"/>
+            
+            {/* Lower leg (calf/foot) */}
+            <ellipse cx="155" cy="440" rx="32" ry="45" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="155" cy="440" rx="32" ry="45" fill="url(#furHighlight)" opacity="0.4"/>
+            
+            {/* Foot shadow */}
+            <ellipse cx="155" cy="470" rx="35" ry="15" fill="#005580" opacity="0.4"/>
+            
+            {/* Toes */}
+            <circle cx="140" cy="475" r="7" fill="#0099bb" opacity="0.6"/>
+            <circle cx="155" cy="477" r="7" fill="#0099bb" opacity="0.6"/>
+            <circle cx="170" cy="475" r="7" fill="#0099bb" opacity="0.6"/>
+          </g>
+          
+          {/* Right Leg */}
+          <g id="right-leg">
+            {/* Upper leg (thigh) */}
+            <ellipse cx="240" cy="380" rx="28" ry="50" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="240" cy="380" rx="28" ry="50" fill="url(#furHighlight)" opacity="0.5"/>
+            
+            {/* Lower leg (calf/foot) */}
+            <ellipse cx="245" cy="440" rx="32" ry="45" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="245" cy="440" rx="32" ry="45" fill="url(#furHighlight)" opacity="0.4"/>
+            
+            {/* Foot shadow */}
+            <ellipse cx="245" cy="470" rx="35" ry="15" fill="#005580" opacity="0.4"/>
+            
+            {/* Toes */}
+            <circle cx="230" cy="475" r="7" fill="#0099bb" opacity="0.6"/>
+            <circle cx="245" cy="477" r="7" fill="#0099bb" opacity="0.6"/>
+            <circle cx="260" cy="475" r="7" fill="#0099bb" opacity="0.6"/>
+          </g>
+          
+          {/* TORSO - stocky body */}
+          <g id="torso">
+            {/* Main body shape - rounded rectangle/barrel shape */}
+            <ellipse cx="200" cy="300" rx="75" ry="95" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="200" cy="300" rx="75" ry="95" fill="url(#furHighlight)" opacity="0.6"/>
+            
+            {/* Belly shading */}
+            <ellipse cx="200" cy="320" rx="55" ry="65" fill="url(#darkTeal)"/>
+            
+            {/* Fur details on body */}
+            <circle cx="145" cy="270" r="8" fill="#00aacc" opacity="0.5"/>
+            <circle cx="255" cy="270" r="8" fill="#00aacc" opacity="0.5"/>
+          </g>
+          
+          {/* LEFT ARM - articulated */}
+          <g id="left-arm" transform={`rotate(${leftArmRotate} 130 280)`} style={{ transformOrigin: "130px 280px", transition: "transform 0.3s ease-out" }}>
+            {/* Upper arm (shoulder to elbow) */}
+            <ellipse cx="130" cy="290" rx="24" ry="45" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="130" cy="290" rx="24" ry="45" fill="url(#furHighlight)" opacity="0.5"/>
+            
+            {/* Forearm and hand */}
+            <ellipse cx="125" cy="345" rx="22" ry="35" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="125" cy="345" rx="22" ry="35" fill="url(#furHighlight)" opacity="0.4"/>
+            
+            {/* Hand/paw */}
+            <ellipse cx="120" cy="385" rx="20" ry="18" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <circle cx="112" cy="395" r="6" fill="#0099bb" opacity="0.6"/>
+            <circle cx="120" cy="397" r="6" fill="#0099bb" opacity="0.6"/>
+            <circle cx="128" cy="395" r="6" fill="#0099bb" opacity="0.6"/>
+          </g>
+          
+          {/* RIGHT ARM - articulated */}
+          <g id="right-arm" transform={`rotate(${rightArmRotate} 270 280)`} style={{ transformOrigin: "270px 280px", transition: "transform 0.3s ease-out" }}>
+            {/* Upper arm (shoulder to elbow) */}
+            <ellipse cx="270" cy="290" rx="24" ry="45" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="270" cy="290" rx="24" ry="45" fill="url(#furHighlight)" opacity="0.5"/>
+            
+            {/* Forearm and hand */}
+            <ellipse cx="275" cy="345" rx="22" ry="35" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <ellipse cx="275" cy="345" rx="22" ry="35" fill="url(#furHighlight)" opacity="0.4"/>
+            
+            {/* Hand/paw */}
+            <ellipse cx="280" cy="385" rx="20" ry="18" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <circle cx="272" cy="395" r="6" fill="#0099bb" opacity="0.6"/>
+            <circle cx="280" cy="397" r="6" fill="#0099bb" opacity="0.6"/>
+            <circle cx="288" cy="395" r="6" fill="#0099bb" opacity="0.6"/>
+          </g>
+          
+          {/* HEAD - large and round */}
           <g id="head">
-            <ellipse cx="200" cy="180" rx="60" ry="70" fill="url(#bodyGradient)" filter="url(#furTexture)"/>
-            <ellipse cx="200" cy="180" rx="60" ry="70" fill="url(#furHighlight)" />
+            <circle cx="200" cy="180" r="80" fill="url(#tealFur)" filter="url(#furTexture)"/>
+            <circle cx="200" cy="180" r="80" fill="url(#furHighlight)" opacity="0.6"/>
             
-            {/* Fur tufts on head */}
-            <circle cx="155" cy="135" r="8" fill="#008dc9" opacity="0.8"/>
-            <circle cx="148" cy="142" r="6" fill="#008dc9" opacity="0.7"/>
-            <circle cx="245" cy="135" r="8" fill="#008dc9" opacity="0.8"/>
-            <circle cx="252" cy="142" r="6" fill="#008dc9" opacity="0.7"/>
+            {/* Cheek spots/freckles */}
+            <circle cx="140" cy="200" r="5" fill="#66ddff" opacity="0.7"/>
+            <circle cx="148" cy="208" r="4" fill="#66ddff" opacity="0.6"/>
+            <circle cx="260" cy="200" r="5" fill="#66ddff" opacity="0.7"/>
+            <circle cx="252" cy="208" r="4" fill="#66ddff" opacity="0.6"/>
           </g>
           
-          {/* Pear-shaped body with texture */}
-          <g id="body" className="origin-center">
-            <path
-              fill="url(#bodyGradient)"
-              filter="url(#furTexture)"
-              d="M 110,240 Q 105,220 110,205 Q 108,185 120,170 Q 135,155 155,148 Q 180,143 200,143 Q 220,143 245,148 Q 265,155 280,170 Q 292,185 290,205 Q 295,220 290,240 Q 295,265 285,285 Q 275,305 260,320 Q 240,335 215,340 Q 195,342 175,338 Q 150,333 130,315 Q 115,295 112,275 Q 108,255 110,240 Z"
+          {/* HORNS - small monster horns poking through hat */}
+          <g id="horns">
+            {/* Left horn */}
+            <path 
+              d="M 135,120 Q 132,105 128,95 Q 125,85 120,80 L 125,82 Q 130,88 133,98 Q 136,108 137,118 Z" 
+              fill="#ff9944" 
+              stroke="#dd7733" 
+              strokeWidth="2"
             />
-            <path
-              fill="url(#furHighlight)"
-              d="M 110,240 Q 105,220 110,205 Q 108,185 120,170 Q 135,155 155,148 Q 180,143 200,143 Q 220,143 245,148 Q 265,155 280,170 Q 292,185 290,205 Q 295,220 290,240 Q 295,265 285,285 Q 275,305 260,320 Q 240,335 215,340 Q 195,342 175,338 Q 150,333 130,315 Q 115,295 112,275 Q 108,255 110,240 Z"
+            <ellipse cx="122" cy="78" rx="5" ry="6" fill="#ffbb77" opacity="0.8"/>
+            
+            {/* Right horn */}
+            <path 
+              d="M 265,120 Q 268,105 272,95 Q 275,85 280,80 L 275,82 Q 270,88 267,98 Q 264,108 263,118 Z" 
+              fill="#ff9944" 
+              stroke="#dd7733" 
+              strokeWidth="2"
             />
-            <ellipse cx="160" cy="220" rx="25" ry="35" fill="url(#darkShading)"/>
+            <ellipse cx="278" cy="78" rx="5" ry="6" fill="#ffbb77" opacity="0.8"/>
           </g>
           
-          {/* Left arm with animation */}
-          <g id="left-arm" transform={`rotate(${armRotateLeft} 130 230)`} style={{ transformOrigin: "130px 230px", transition: "transform 0.3s ease-out" }}>
-            <ellipse cx="130" cy="245" rx="32" ry="55" fill="url(#bodyGradient)" filter="url(#furTexture)"/>
-            <ellipse cx="130" cy="245" rx="32" ry="55" fill="url(#furHighlight)" opacity="0.5"/>
-            <path fill="url(#darkShading)" d="M 105,245 Q 102,265 105,285 Q 108,275 110,265 Q 108,255 105,245 Z"/>
+          {/* FACIAL FEATURES */}
+          <g id="face">
+            {/* Eyes - large and expressive */}
+            <ellipse fill="#FFFFFF" cx="170" cy="180" rx="24" ry="28" />
+            <ellipse fill="#FFFFFF" cx="230" cy="180" rx="24" ry="28" />
             
-            {/* Fur tufts */}
-            <circle cx="110" cy="235" r="5" fill="#008dc9" opacity="0.6"/>
-            <circle cx="115" cy="270" r="4" fill="#008dc9" opacity="0.6"/>
-          </g>
-          
-          {/* Right arm with animation */}
-          <g id="right-arm" transform={`rotate(${armRotateRight} 270 230)`} style={{ transformOrigin: "270px 230px", transition: "transform 0.3s ease-out" }}>
-            <ellipse cx="270" cy="245" rx="32" ry="55" fill="url(#bodyGradient)" filter="url(#furTexture)"/>
-            <ellipse cx="270" cy="245" rx="32" ry="55" fill="url(#furHighlight)" opacity="0.5"/>
-            <path fill="url(#darkShading)" d="M 295,245 Q 298,265 295,285 Q 292,275 290,265 Q 292,255 295,245 Z"/>
-            
-            {/* Fur tufts */}
-            <circle cx="290" cy="235" r="5" fill="#008dc9" opacity="0.6"/>
-            <circle cx="285" cy="270" r="4" fill="#008dc9" opacity="0.6"/>
-          </g>
-          
-          {/* Left foot with shadow */}
-          <g id="left-foot">
-            <ellipse cx="150" cy="385" rx="42" ry="52" fill="url(#bodyGradient)" filter="url(#furTexture)"/>
-            <ellipse cx="150" cy="385" rx="42" ry="52" fill="url(#furHighlight)" opacity="0.4"/>
-            <ellipse cx="150" cy="415" rx="44" ry="27" fill="#005580" opacity="0.4"/>
-            <path fill="url(#darkShading)" d="M 115,385 Q 112,405 115,425 Q 120,415 123,405 Q 120,395 115,385 Z"/>
-            
-            {/* Toes */}
-            <circle cx="135" cy="420" r="6" fill="#0072a1" opacity="0.5"/>
-            <circle cx="150" cy="422" r="6" fill="#0072a1" opacity="0.5"/>
-            <circle cx="165" cy="420" r="6" fill="#0072a1" opacity="0.5"/>
-          </g>
-          
-          {/* Right foot with shadow */}
-          <g id="right-foot">
-            <ellipse cx="260" cy="385" rx="42" ry="52" fill="url(#bodyGradient)" filter="url(#furTexture)"/>
-            <ellipse cx="260" cy="385" rx="42" ry="52" fill="url(#furHighlight)" opacity="0.4"/>
-            <ellipse cx="260" cy="415" rx="44" ry="27" fill="#005580" opacity="0.4"/>
-            <path fill="url(#darkShading)" d="M 295,385 Q 298,405 295,425 Q 290,415 287,405 Q 290,395 295,385 Z"/>
-            
-            {/* Toes */}
-            <circle cx="245" cy="420" r="6" fill="#0072a1" opacity="0.5"/>
-            <circle cx="260" cy="422" r="6" fill="#0072a1" opacity="0.5"/>
-            <circle cx="275" cy="420" r="6" fill="#0072a1" opacity="0.5"/>
-          </g>
-          
-          {/* Facial features */}
-          <g id="chef-face">
-            {/* Eyes */}
-            <ellipse fill="#FFFFFF" cx="175" cy="168" rx="26" ry="34" />
-            <ellipse fill="#FFFFFF" cx="225" cy="168" rx="26" ry="34" />
-            
-            {/* Eye highlights */}
-            <ellipse fill="#ffffff" cx="170" cy="162" rx="8" ry="10" opacity="0.8"/>
-            <ellipse fill="#ffffff" cx="220" cy="162" rx="8" ry="10" opacity="0.8"/>
-            
-            {/* Pupils - cross-eyed and blinking */}
+            {/* Pupils */}
             {!isBlinking && (
               <>
-                <circle fill="#000000" cx="178" cy="165" r="12">
-                  <animate attributeName="cy" values="165;167;165" dur="3s" repeatCount="indefinite"/>
+                <circle fill="#000000" cx="170" cy="182" r="14">
+                  <animate attributeName="cy" values="182;184;182" dur="3s" repeatCount="indefinite"/>
                 </circle>
-                <circle fill="#000000" cx="222" cy="165" r="12">
-                  <animate attributeName="cy" values="165;167;165" dur="3s" repeatCount="indefinite"/>
+                <circle fill="#000000" cx="230" cy="182" r="14">
+                  <animate attributeName="cy" values="182;184;182" dur="3s" repeatCount="indefinite"/>
                 </circle>
-                {/* Pupil highlights */}
-                <circle fill="#ffffff" cx="182" cy="162" r="4" opacity="0.9"/>
-                <circle fill="#ffffff" cx="226" cy="162" r="4" opacity="0.9"/>
+                {/* Eye shine */}
+                <circle fill="#ffffff" cx="166" cy="177" r="5" opacity="1"/>
+                <circle fill="#ffffff" cx="226" cy="177" r="5" opacity="1"/>
+                <circle fill="#ffffff" cx="174" cy="186" r="3" opacity="0.8"/>
+                <circle fill="#ffffff" cx="234" cy="186" r="3" opacity="0.8"/>
               </>
             )}
             {isBlinking && (
               <>
-                <line x1="150" y1="168" x2="200" y2="168" stroke="#000" strokeWidth="4" strokeLinecap="round"/>
-                <line x1="200" y1="168" x2="250" y2="168" stroke="#000" strokeWidth="4" strokeLinecap="round"/>
+                <line x1="146" y1="180" x2="194" y2="180" stroke="#000" strokeWidth="5" strokeLinecap="round"/>
+                <line x1="206" y1="180" x2="254" y2="180" stroke="#000" strokeWidth="5" strokeLinecap="round"/>
               </>
             )}
             
-            {/* Eyebrows */}
-            <path 
-              d="M155,145 Q163,138 172,142" 
-              stroke="#231f20" 
-              strokeWidth="7" 
-              strokeLinecap="round" 
-              fill="none"
-              opacity={eyebrowOpacity}
-              className="transition-opacity duration-300"
-            />
-            <path 
-              d="M228,142 Q237,138 245,145" 
-              stroke="#231f20" 
-              strokeWidth="7" 
-              strokeLinecap="round" 
-              fill="none"
-              opacity={eyebrowOpacity}
-              className="transition-opacity duration-300"
-            />
+            {/* Eyebrows - expressive */}
+            <g transform={`rotate(${eyebrowRotateLeft} 160 160)`} style={{ transformOrigin: "160px 160px", transition: "transform 0.3s ease-out" }}>
+              <path 
+                d="M150,155 Q160,148 170,152" 
+                stroke="#005580" 
+                strokeWidth="6" 
+                strokeLinecap="round" 
+                fill="none"
+                className="transition-all duration-300"
+              />
+            </g>
+            <g transform={`rotate(${eyebrowRotateRight} 240 160)`} style={{ transformOrigin: "240px 160px", transition: "transform 0.3s ease-out" }}>
+              <path 
+                d="M230,152 Q240,148 250,155" 
+                stroke="#005580" 
+                strokeWidth="6" 
+                strokeLinecap="round" 
+                fill="none"
+                className="transition-all duration-300"
+              />
+            </g>
             
-            {/* Orange nose */}
-            <circle fill="#f36e21" cx="200" cy="195" r="16">
-              <animate attributeName="r" values="16;17;16" dur="3s" repeatCount="indefinite"/>
-            </circle>
-            <ellipse fill="#ffffff" cx="197" cy="192" rx="5" ry="6" opacity="0.7"/>
+            {/* Snout area - slight muzzle */}
+            <ellipse cx="200" cy="215" rx="35" ry="25" fill="url(#tealFur)" filter="url(#furTexture)" opacity="0.6"/>
+            
+            {/* Nose - orange/pink */}
+            <ellipse fill="#ff6b9d" cx="200" cy="218" rx="14" ry="11">
+              <animate attributeName="ry" values="11;12;11" dur="3s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse fill="#ffffff" cx="197" cy="215" rx="4" ry="5" opacity="0.8"/>
             
             {/* Mouth */}
             <path 
               d={mouthPath}
-              stroke="#231f20" 
-              strokeWidth="7" 
+              stroke="#005580" 
+              strokeWidth="6" 
               strokeLinecap="round" 
               fill="none"
               className="transition-all duration-300"
             />
+            
+            {/* Tongue (when happy/celebrating) */}
+            {(state === "happy" || state === "celebrating") && (
+              <ellipse cx="200" cy="255" rx="12" ry="8" fill="#ff6b9d" opacity="0.8"/>
+            )}
           </g>
           
-          {/* Chef hat */}
+          {/* CHEF HAT - positioned ON TOP of head */}
           <g id="chef-hat">
+            {/* Hat band/rim - sits on top of head */}
+            <ellipse cx="200" cy="125" rx="65" ry="18" fill="#FFFFFF" stroke="#e8e8e8" strokeWidth="2"/>
+            
+            {/* Puffy top of hat */}
             <path 
               fill="#FFFFFF" 
-              stroke="#e0e0e0"
+              stroke="#e8e8e8"
               strokeWidth="2"
-              d="M 160,140 Q 155,118 162,98 Q 168,82 184,74 Q 200,70 216,74 Q 232,82 238,98 Q 245,118 240,140 Q 235,152 224,156 Q 213,159 202,156 Q 191,152 180,156 Q 169,159 160,152 Z"
-              filter="url(#furTexture)"
+              d="M 140,125 Q 138,100 145,80 Q 155,62 175,55 Q 190,52 200,52 Q 210,52 225,55 Q 245,62 255,80 Q 262,100 260,125 Z"
             />
-            <ellipse cx="200" cy="148" rx="54" ry="16" fill="#FFFFFF" stroke="#e0e0e0" strokeWidth="2"/>
+            
+            {/* Hat folds/wrinkles */}
+            <path d="M 155,110 Q 160,95 165,110" stroke="#e8e8e8" strokeWidth="2" fill="none" opacity="0.5"/>
+            <path d="M 185,105 Q 190,88 195,105" stroke="#e8e8e8" strokeWidth="2" fill="none" opacity="0.5"/>
+            <path d="M 215,105 Q 220,88 225,105" stroke="#e8e8e8" strokeWidth="2" fill="none" opacity="0.5"/>
             
             {/* Hat highlights */}
-            <ellipse cx="185" cy="110" rx="20" ry="15" fill="#ffffff" opacity="0.4"/>
-            <path d="M 175,145 Q 200,142 225,145" stroke="#e0e0e0" strokeWidth="1" opacity="0.5"/>
+            <ellipse cx="180" cy="80" rx="25" ry="20" fill="#ffffff" opacity="0.5"/>
+            <ellipse cx="220" cy="85" rx="20" ry="15" fill="#ffffff" opacity="0.3"/>
           </g>
+          
         </g>
       </svg>
     </div>
